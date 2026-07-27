@@ -22,4 +22,8 @@ from .plotting import (
 )
 from .plotting.datasets import load_dataset, list_datasets
 from .plotting.style import set_palette, COLORS
-from .scistats import run_test, compute_effect_size, bootstrap_ci, check_assumptions, correct_pvalues
+# Viz Guide: chart chooser + analysis recommender
+from .viz_guide import VizGuide, recommend_plot, explain_data, PlotRecommendation
+
+# Agent-based analysis modules - install separately or use scianalyst.orchestrator
+# from .scistats import run_test, compute_effect_size, bootstrap_ci, check_assumptions, correct_pvalues

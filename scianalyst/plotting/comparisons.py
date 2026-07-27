@@ -8,11 +8,12 @@ from .style import OKABE_ITO
 
 def box_violin_beeswarm(data, x=None, y=None, hue=None, ax=None):
     if ax is None: ax = plt.gca()
-    sns.violinplot(data=data, x=x, y=y, ax=ax, inner=None, palette=OKABE_ITO, alpha=0.3)
-    sns.boxplot(data=data, x=x, y=y, ax=ax, width=0.2,
+    uk = data[x].nunique() if x else 1; pal = OKABE_ITO[:uk] if uk <= len(OKABE_ITO) else OKABE_ITO * (uk // len(OKABE_ITO) + 1)
+    sns.violinplot(data=data, x=x, y=y, ax=ax, inner=None, palette=pal, alpha=0.3, hue=x, legend=False)
+    sns.boxplot(data=data, x=x, y=y, ax=ax, width=0.2, hue=x, legend=False,
                 boxprops={"facecolor":"w","edgecolor":"k","lw":0.5},
                 medianprops={"color":"k","lw":0.8})
-    sns.stripplot(data=data, x=x, y=y, ax=ax, size=2, color="k", alpha=0.4, jitter=0.12)
+    sns.stripplot(data=data, x=x, y=y, ax=ax, size=2, palette="dark:k", alpha=0.4, jitter=0.12, hue=x, legend=False)
     ax.spines[["top","right"]].set_visible(False)
     return ax
 

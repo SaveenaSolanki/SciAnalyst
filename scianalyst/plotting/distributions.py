@@ -1,7 +1,7 @@
 """Distribution visualisations."""
-
 from __future__ import annotations
-import numpy as np, pandas as pd
+import numpy as np
+
 from scipy import stats as sp_stats
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -20,14 +20,19 @@ def raincloud(data, x=None, y=None, hue=None, paired=False, ax=None):
     ax : plt.Axes, optional
     """
     if ax is None: ax = plt.gca()
-    # Violin
-    sns.violinplot(data=data, x=x, y=y, ax=ax, inner=None, palette=OKABE_ITO[:2], alpha=0.3)
+    if y and data[y].isna().any():
+        data = data.dropna(subset=[y])
+    if len(data) == 0: return ax
+    # Violin - handle palette count
+    uk = data[x].nunique() if x else 1
+    pal = OKABE_ITO[:uk] if uk <= len(OKABE_ITO) else OKABE_ITO * (uk // len(OKABE_ITO) + 1)
+    sns.violinplot(data=data, x=x, y=y, ax=ax, inner=None, palette=pal, alpha=0.3, hue=x, legend=False)
     # Box
-    sns.boxplot(data=data, x=x, y=y, ax=ax, width=0.15,
+    sns.boxplot(data=data, x=x, y=y, ax=ax, width=0.15, hue=x, legend=False,
                 boxprops={"facecolor":"w","edgecolor":"k","lw":0.5},
                 medianprops={"color":"k","lw":0.8}, whiskerprops={"color":"k","lw":0.5})
     # Swarm
-    sns.stripplot(data=data, x=x, y=y, ax=ax, size=2, color="k", alpha=0.4, jitter=0.12)
+    sns.stripplot(data=data, x=x, y=y, ax=ax, size=2, palette="dark:k", alpha=0.4, jitter=0.12, hue=x, legend=False)
     # Paired lines
     if paired and hue and hue in data.columns:
         groups = data[hue].unique()
@@ -43,7 +48,9 @@ def half_violin(data, x=None, y=None, ax=None):
     if ax is None: ax = plt.gca()
     groups = data[x].unique() if x else ["Data"]
     for i, g in enumerate(groups):
-        vals = data[data[x]==g][y].values if x else data[y].values
+        subset = data[data[x]==g] if x else data
+        vals = subset[y].dropna().values
+        if len(vals) < 3: continue
         kde = sp_stats.gaussian_kde(vals)
         xg = np.linspace(vals.min(), vals.max(), 200)
         d = kde(xg)
@@ -55,9 +62,13 @@ def half_violin(data, x=None, y=None, ax=None):
 
 def ridgeline(data, x=None, y=None, ax=None):
     if ax is None: ax = plt.gca()
+    if x: data = data.dropna(subset=[x])
+    if len(data) == 0: return ax
     groups = data[y].unique() if y else ["Data"]
     for i, g in enumerate(groups):
-        vals = data[data[y]==g][x].values if y else data[x].values
+        subset = data[data[y]==g] if y else data
+        vals = subset[x].dropna().values
+        if len(vals) < 3: continue
         kde = sp_stats.gaussian_kde(vals)
         xg = np.linspace(vals.min(), vals.max(), 200)
         d = kde(xg)
@@ -70,9 +81,12 @@ def ridgeline(data, x=None, y=None, ax=None):
 
 def ecdf(data, x=None, hue=None, ax=None):
     if ax is None: ax = plt.gca()
+    if x: data = data.dropna(subset=[x])
+    if len(data) == 0: return ax
     groups = data[hue].unique() if hue else [None]
     for i, g in enumerate(groups):
-        vals = data[data[hue]==g][x].values if hue else data[x].values
+        subset = data[data[hue]==g] if hue else data
+        vals = subset[x].dropna().values
         v = np.sort(vals)
         y = np.arange(1, len(v)+1) / len(v)
         ax.step(v, y, color=OKABE_ITO[i%8], lw=0.8, label=str(g))
@@ -82,7 +96,7 @@ def ecdf(data, x=None, hue=None, ax=None):
 
 def boxen(data, x=None, y=None, ax=None):
     if ax is None: ax = plt.gca()
-    sns.boxenplot(data=data, x=x, y=y, ax=ax, palette=OKABE_ITO, linewidth=0.5)
+    sns.boxenplot(data=data, x=x, y=y, ax=ax, palette=OKABE_ITO, linewidth=0.5, hue=x, legend=False)
     ax.spines[["top","right"]].set_visible(False)
     return ax
 
