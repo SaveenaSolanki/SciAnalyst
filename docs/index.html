@@ -29,10 +29,10 @@
 <!-- Hero -->
 <div class="hero">
   <div class="badges">
-    <img src="https://img.shields.io/badge/version-0.2.0-blue?logo=python" alt="version">
+    <img src="https://img.shields.io/badge/version-0.3.0-blue?logo=python" alt="version">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
     <img src="https://img.shields.io/badge/python-3.10+-blue?logo=python" alt="python">
-    <img src="https://img.shields.io/badge/plots-26-success" alt="plots">
+    <img src="https://img.shields.io/badge/plots-11-success" alt="plots">
   </div>
   <h1>Scientific Visualization &<br>Analysis — One Import</h1>
   <p>Create publication-quality figures with 40+ plot types, automatic statistical recommendations, and adversarial guardrails against pseudoreplication. Built for Nature/Science/Cell.</p>
@@ -213,61 +213,61 @@
 <script>
 // Gallery data
 const plots = [
-  {name:"Raincloud", img:"../docs/source/_static/gallery/plot_raincloud.svg", cat:"distribution", 
+  {name:"Raincloud", img:"gallery/plot_raincloud.svg", cat:"distribution", 
    code:"sa.raincloud(data, x='species', y='body_mass_g')", desc:"Violin + box + individual points"},
-  {name:"Half Violin", img:"../docs/source/_static/gallery/plot_half_violin.svg", cat:"distribution",
+  {name:"Half Violin", img:"gallery/plot_half_violin.svg", cat:"distribution",
    code:"sa.half_violin(data, x='group', y='value')", desc:"Mirrored two-group density comparison"},
-  {name:"Ridgeline", img:"../docs/source/_static/gallery/plot_ridgeline.svg", cat:"distribution",
+  {name:"Ridgeline", img:"gallery/plot_ridgeline.svg", cat:"distribution",
    code:"sa.ridgeline(data, x='value', y='group')", desc:"Stacked densities (joyplot)"},
-  {name:"ECDF", img:"../docs/source/_static/gallery/plot_ecdf.svg", cat:"distribution",
+  {name:"ECDF", img:"gallery/plot_ecdf.svg", cat:"distribution",
    code:"sa.ecdf(data, x='value', hue='group')", desc:"Empirical CDF with KS tests"},
-  {name:"Boxen", img:"../docs/source/_static/gallery/plot_boxen.svg", cat:"distribution",
+  {name:"Boxen", img:"gallery/plot_boxen.svg", cat:"distribution",
    code:"sa.boxen(data, x='group', y='value')", desc:"Letter-value plot for large n"},
-  {name:"Mirrored Density", img:"../docs/source/_static/gallery/plot_mirrored_density.svg", cat:"distribution",
+  {name:"Mirrored Density", img:"gallery/plot_mirrored_density.svg", cat:"distribution",
    code:"sa.mirrored_density(d1, d2, labels=['A','B'])", desc:"Side-by-side density comparison"},
-  {name:"Histogram", img:"../docs/source/_static/gallery/plot_histogram.svg", cat:"distribution",
+  {name:"Histogram", img:"gallery/plot_histogram.svg", cat:"distribution",
    code:"sa.distribution_histogram(data, x='value')", desc:"Histogram with normal fit"},
 
-  {name:"Box + Violin + Beeswarm", img:"../docs/source/_static/gallery/plot_box_violin_beeswarm.svg", cat:"comparison",
+  {name:"Box + Violin + Beeswarm", img:"gallery/plot_box_violin_beeswarm.svg", cat:"comparison",
    code:"sa.box_violin_beeswarm(data, x='group', y='value')", desc:"Full group comparison"},
-  {name:"Paired Dot", img:"../docs/source/_static/gallery/plot_paired_dot.svg", cat:"comparison",
+  {name:"Paired Dot", img:"gallery/plot_paired_dot.svg", cat:"comparison",
    code:"sa.paired_dot(data, x='time', y='value', subject='id')", desc:"Before/after with trajectories"},
-  {name:"Dumbbell", img:"../docs/source/_static/gallery/plot_dumbbell.svg", cat:"comparison",
+  {name:"Dumbbell", img:"gallery/plot_dumbbell.svg", cat:"comparison",
    code:"sa.dumbbell(data, pairs_col, value_col)", desc:"Per-item before/after comparison"},
-  {name:"Slopegraph", img:"../docs/source/_static/gallery/plot_slopegraph.svg", cat:"comparison",
+  {name:"Slopegraph", img:"gallery/plot_slopegraph.svg", cat:"comparison",
    code:"sa.slopegraph(data, x='time', y='value', subject='id')", desc:"Individual trajectories"},
-  {name:"Bump Chart", img:"../docs/source/_static/gallery/plot_bump_chart.svg", cat:"comparison",
+  {name:"Bump Chart", img:"gallery/plot_bump_chart.svg", cat:"comparison",
    code:"sa.bump_chart(data, time_col, rank_col, id_col)", desc:"Rank evolution across conditions"},
 
-  {name:"Scatter + Regression", img:"../docs/source/_static/gallery/plot_scatter.svg", cat:"correlation",
+  {name:"Scatter + Regression", img:"gallery/plot_scatter.svg", cat:"correlation",
    code:"sa.scatter_regression(data, x='x', y='y')", desc:"Correlation with CI band"},
-  {name:"Correlation Heatmap", img:"../docs/source/_static/gallery/plot_correlation_heatmap.svg", cat:"correlation",
+  {name:"Correlation Heatmap", img:"gallery/plot_correlation_heatmap.svg", cat:"correlation",
    code:"sa.correlation_heatmap(data)", desc:"Full correlation matrix"},
-  {name:"Split-Triangle Heatmap", img:"../docs/source/_static/gallery/plot_split_heatmap.svg", cat:"correlation",
+  {name:"Split-Triangle Heatmap", img:"gallery/plot_split_heatmap.svg", cat:"correlation",
    code:"sa.split_heatmap(data)", desc:"Upper=Pearson, Lower=Spearman"},
-  {name:"Bubble Heatmap", img:"../docs/source/_static/gallery/plot_bubble_heatmap.svg", cat:"correlation",
+  {name:"Bubble Heatmap", img:"gallery/plot_bubble_heatmap.svg", cat:"correlation",
    code:"sa.bubble_heatmap(data)", desc:"Colour=effect, size=significance"},
-  {name:"Pair Matrix", img:"../docs/source/_static/gallery/plot_pair_matrix.svg", cat:"correlation",
+  {name:"Pair Matrix", img:"gallery/plot_pair_matrix.svg", cat:"correlation",
    code:"sa.pair_matrix(data)", desc:"r + density + scatter"},
 
-  {name:"Critical Difference", img:"../docs/source/_static/gallery/plot_critical_difference.svg", cat:"benchmark",
+  {name:"Critical Difference", img:"gallery/plot_critical_difference.svg", cat:"benchmark",
    code:"sa.critical_difference(ranks, labels)", desc:"Statistical significance of rankings"},
-  {name:"Win-Tie-Loss", img:"../docs/source/_static/gallery/plot_win_tie_loss.svg", cat:"benchmark",
+  {name:"Win-Tie-Loss", img:"gallery/plot_win_tie_loss.svg", cat:"benchmark",
    code:"sa.win_tie_loss(matrix, rows, cols)", desc:"Head-to-head comparison matrix"},
-  {name:"Perf. Landscape", img:"../docs/source/_static/gallery/plot_performance_landscape.svg", cat:"benchmark",
+  {name:"Perf. Landscape", img:"gallery/plot_performance_landscape.svg", cat:"benchmark",
    code:"sa.performance_landscape(x, y, z)", desc:"Complexity × diversity × performance"},
 
-  {name:"State Compass", img:"../docs/source/_static/gallery/plot_state_compass.svg", cat:"advanced",
+  {name:"State Compass", img:"gallery/plot_state_compass.svg", cat:"advanced",
    code:"sa.state_compass(disease, healthy, ...)", desc:"Perturbation geometry (SynMol)"},
-  {name:"Embedding + Marginals", img:"../docs/source/_static/gallery/plot_embedding.svg", cat:"advanced",
+  {name:"Embedding + Marginals", img:"gallery/plot_embedding.svg", cat:"advanced",
    code:"sa.embedding_scatter(X, y, marginal='density')", desc:"PCA/UMAP with KDE marginals"},
-  {name:"Circular Heatmap", img:"../docs/source/_static/gallery/plot_circular_heatmap.svg", cat:"advanced",
+  {name:"Circular Heatmap", img:"gallery/plot_circular_heatmap.svg", cat:"advanced",
    code:"sa.circular_heatmap(values)", desc:"Concentric multi-metric rings"},
-  {name:"UpSet", img:"../docs/source/_static/gallery/plot_upset.svg", cat:"advanced",
+  {name:"UpSet", img:"gallery/plot_upset.svg", cat:"advanced",
    code:"sa.upset_plot(sets)", desc:"Set intersections for >3 sets"},
-  {name:"Sankey Flow", img:"../docs/source/_static/gallery/plot_sankey.svg", cat:"advanced",
+  {name:"Sankey Flow", img:"gallery/plot_sankey.svg", cat:"advanced",
    code:"sa.sankey_flow(stages, widths)", desc:"Information/contribution flow"},
-  {name:"Molecular Attribution", img:"../docs/source/_static/gallery/plot_molecular_attribution.svg", cat:"advanced",
+  {name:"Molecular Attribution", img:"gallery/plot_molecular_attribution.svg", cat:"advanced",
    code:"sa.molecular_attribution(atoms, bonds, imp)", desc:"Atom-level importance map"},
 ];
 
