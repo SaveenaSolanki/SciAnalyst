@@ -17,8 +17,11 @@ from .plotting import (
     recommend_test, StatRecommendation, cohens_d, format_p,
     # Figure setup
     figure, multipanel, save, reset,
+    # All plot types (31+)
+    raincloud, half_violin, ridgeline, ecdf, boxen, distribution_histogram,
+    box_violin_beeswarm, paired_dot, dumbbell, slopegraph, bump_chart,
+    scatter_regression, correlation_heatmap, split_heatmap, bubble_heatmap, pair_matrix,
+    critical_difference, win_tie_loss, rank_heatmap, performance_landscape,
+    state_compass, embedding_scatter, circular_heatmap, upset_plot,
+    sankey_flow, molecular_attribution, mirrored_density, evidence_network,
 )
-
-# Legacy API aliases
-figure_setup = figure
-set_palette = lambda name: None  # will be reconnected
