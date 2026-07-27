@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "scianalyst"
+version = "0.2.0"
+description = "Scientific visualization & analysis — create publication-ready figures with statistical rigor"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "SciAnalyst Team", email = "scianalyst@example.com"},
+]
+keywords = ["scientific-visualization", "publication-figures", "statistics",
+            "bioinformatics", "data-analysis", "machine-learning-benchmarking"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "seaborn>=0.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/saveena97/scianalyst"
+Documentation = "https://scianalyst.readthedocs.io"
+Repository = "https://github.com/saveena97/scianalyst"
+"Bug Tracker" = "https://github.com/saveena97/scianalyst/issues"
+
+[project.optional-dependencies]
+full = [
+    "statsmodels>=0.14",
+    "scikit-learn>=1.3",
+    "lifelines>=0.27",
+    "cmcrameri>=2.0",
+    "networkx>=3.0",
+    "umap-learn>=0.5",
+    "scikit-posthocs>=0.7",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "sphinx>=7.0",
+    "sphinx-gallery>=0.14",
+    "pydata-sphinx-theme>=0.14",
+]
+docs = [
+    "sphinx>=7.0",
+    "sphinx-gallery>=0.14",
+    "pydata-sphinx-theme>=0.14",
+    "sphinx-autodoc-typehints>=1.23",
+]
+
+[project.scripts]
+scianalyst = "scianalyst.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scianalyst*"]
+
+[tool.pytest.ini_options]
+testpaths = ["scianalyst/tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
