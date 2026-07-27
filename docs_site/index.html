@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SciAnalyst — Scientific Visualization & Analysis</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo"><span>🧪</span> SciAnalyst</div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#chooser">Chart Chooser</a>
+    <a href="#cli">CLI</a>
+    <a href="https://github.com/SaveenaSolanki/SciAnalyst" class="github-btn">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </nav>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="badges">
+    <img src="https://img.shields.io/badge/version-0.2.0-blue?logo=python" alt="version">
+    <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
+    <img src="https://img.shields.io/badge/python-3.10+-blue?logo=python" alt="python">
+    <img src="https://img.shields.io/badge/plots-26-success" alt="plots">
+  </div>
+  <h1>Scientific Visualization &<br>Analysis — One Import</h1>
+  <p>Create publication-quality figures with 40+ plot types, automatic statistical recommendations, and adversarial guardrails against pseudoreplication. Built for Nature/Science/Cell.</p>
+  <div class="code-block">
+    <span class="comment"># One line → publication figure</span><br>
+    <span class="keyword">import</span> scianalyst <span class="keyword">as</span> sa<br><br>
+    df = sa.load_dataset(<span class="string">"penguins"</span>)<br>
+    sa.raincloud(data=df, x=<span class="string">"species"</span>, y=<span class="string">"body_mass_g"</span>)<br>
+    sa.save(<span class="string">"figure.svg"</span>)  <span class="comment"># 600 DPI, editable fonts</span>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="section">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num">40+</div><div class="label">Plot Types</div></div>
+    <div class="stat-card"><div class="num">26</div><div class="label">Gallery Figures</div></div>
+    <div class="stat-card"><div class="num">15</div><div class="label">Common Errors Fixed</div></div>
+    <div class="stat-card"><div class="num">10</div><div class="label">Bio Problems Solved</div></div>
+    <div class="stat-card"><div class="num">19</div><div class="label">Example Scripts</div></div>
+    <div class="stat-card"><div class="num">36</div><div class="label">Adversarial Tests</div></div>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="section section-alt" id="features">
+  <h2>Why SciAnalyst?<span class="subtitle">Three layers, one package</span></h2>
+  <p class="lead">Not just a plotting library — a complete scientific reasoning system that checks your data, recommends the right analysis, and catches common mistakes before they reach publication.</p>
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">🎨</div>
+      <h3>40+ Publication Plots</h3>
+      <p>Raincloud, split heatmaps, state compass, critical difference, embedding scatter, UpSet, Sankey, molecular attribution — all A4-optimised, CVD-safe, SVG with editable fonts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🧭</div>
+      <h3>Intelligent Chart Chooser</h3>
+      <p>Give SciAnalyst your data + question → get the optimal plot, statistical test, effect size, and code snippet. No more guessing which visualisation fits your experiment.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🛡️</div>
+      <h3>Adversarial Guardrails</h3>
+      <p>36 tests catch pseudoreplication (treating CV folds as independent), causal overreach, missing assumptions. The system audits its own decisions.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🧪</div>
+      <h3>BioPlot Doctor</h3>
+      <p>15 common errors diagnosed with biological explanations: bar chart for small-n data, paired data without lines, rainbow colour maps, undefined error bars — caught and fixed.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📐</div>
+      <h3>A4-Optimised Layouts</h3>
+      <p>89mm single column, 183mm double column, 247mm A4 height. Multi-panel with auto (A), (B), (C) labels. Export SVG/PDF/TIFF at 600 DPI.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🎭</div>
+      <h3>CVD-Safe Colour Palettes</h3>
+      <p>Okabe-Ito, Tol, Nature, Science, Cell — all accessible. No rainbow, no red-green. Every figure is interpretable in greyscale.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Decision Tree -->
+<div class="section" id="chooser">
+  <h2>Interactive Chart Chooser<span class="subtitle">What question are you trying to answer?</span></h2>
+  <p class="lead">Select your data type and biological question. SciAnalyst recommends the optimal plot, statistical test, and effect size.</p>
+  
+  <div class="chooser">
+    <div class="question">
+      <label for="data-type">What is your data structure?</label>
+      <select id="data-type" onchange="updateRecommendation()">
+        <option value="">— Select data type —</option>
+        <option value="2groups">One continuous variable, 2 groups</option>
+        <option value="3groups">One continuous variable, 3+ groups</option>
+        <option value="paired">Paired before/after (same subjects)</option>
+        <option value="correlation">Two continuous variables</option>
+        <option value="manyvar">Many variables (correlation structure)</option>
+        <option value="benchmark">Benchmark (models × datasets)</option>
+        <option value="timeseries">Time series / longitudinal</option>
+        <option value="embedding">High-dimensional / embeddings</option>
+        <option value="survival">Survival / time-to-event</option>
+        <option value="synergy">Drug combination / synergy</option>
+      </select>
+    </div>
+    <div class="question">
+      <label for="question">Your biological question (optional)</label>
+      <input id="question" type="text" placeholder="e.g., Does this drug combination work better than alone?" oninput="updateRecommendation()">
+    </div>
+    <div class="result" id="result">
+      <h4 id="result-title">Recommended Analysis</h4>
+      <div class="rec" id="result-content"></div>
+    </div>
+  </div>
+
+  <div class="decision-tree">
+    <h3 style="margin-bottom:16px;">📋 Full Decision Tree</h3>
+    <div class="tree-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>What is your outcome variable type?</h4>
+        <p>Continuous (e.g., expression, IC50, accuracy) → comparison plots<br>Categorical (e.g., class labels) → bar/stacked plots<br>Time-to-event → survival analysis</p>
+      </div>
+    </div>
+    <div class="tree-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>How many groups are you comparing?</h4>
+        <p>2 groups → Mann-Whitney U + raincloud/box+violin<br>3+ groups → Kruskal-Wallis + box+violin+beeswarm<br>Paired → Wilcoxon signed-rank + paired dot plot</p>
+        <div class="tags"><span class="tag">2 groups</span><span class="tag">paired</span><span class="tag">3+ groups</span></div>
+      </div>
+    </div>
+    <div class="tree-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>What is the relationship structure?</h4>
+        <p>Two variables → scatter + regression + Spearman correlation<br>Many variables → pair matrix / split heatmap<br>Models × datasets → critical difference + win-tie-loss<br>Time series → slopegraph + mixed-effects</p>
+        <div class="tags"><span class="tag">correlation</span><span class="tag">benchmark</span><span class="tag">time</span><span class="tag">embedding</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gallery -->
+<div class="section section-alt" id="gallery">
+  <h2>Plot Gallery<span class="subtitle">26 publication-quality figure types</span></h2>
+  <p class="lead">Every plot generated at 600 DPI, A4-optimised, CVD-safe colour palette, ready for Nature/Science/Cell submission.</p>
+  
+  <div style="margin-bottom:20px;">
+    <button class="filter-btn active" onclick="filterGallery('all')" style="background:var(--accent);color:white;border:none;padding:6px 16px;border-radius:6px;margin:2px;cursor:pointer;">All</button>
+    <button class="filter-btn" onclick="filterGallery('distribution')" style="background:var(--bg-alt);color:var(--text);border:1px solid var(--border);padding:6px 16px;border-radius:6px;margin:2px;cursor:pointer;">Distribution</button>
+    <button class="filter-btn" onclick="filterGallery('comparison')" style="background:var(--bg-alt);color:var(--text);border:1px solid var(--border);padding:6px 16px;border-radius:6px;margin:2px;cursor:pointer;">Comparison</button>
+    <button class="filter-btn" onclick="filterGallery('correlation')" style="background:var(--bg-alt);color:var(--text);border:1px solid var(--border);padding:6px 16px;border-radius:6px;margin:2px;cursor:pointer;">Correlation</button>
+    <button class="filter-btn" onclick="filterGallery('benchmark')" style="background:var(--bg-alt);color:var(--text);border:1px solid var(--border);padding:6px 16px;border-radius:6px;margin:2px;cursor:pointer;">Benchmarking</button>
+    <button class="filter-btn" onclick="filterGallery('advanced')" style="background:var(--bg-alt);color:var(--text);border:1px solid var(--border);padding:6px 16px;border-radius:6px;margin:2px;cursor:pointer;">Advanced</button>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</div>
+
+<!-- CLI -->
+<div class="section" id="cli">
+  <h2>Command-Line Interface<span class="subtitle">10 commands, no Python required</span></h2>
+  <p class="lead">Profile data, diagnose errors, generate figures, and get recommendations — all from the terminal.</p>
+  <div class="cli-grid">
+    <div class="cli-card"><span class="cmd">scianalyst inspect data.csv</span><span class="desc">Profile dataset structure</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst guide data.csv</span><span class="desc">Recommend plots + stats</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst diagnose data.csv</span><span class="desc">Check for common errors</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst ask "question"</span><span class="desc">Find the right analysis</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst plot data.csv raincloud</span><span class="desc">Generate publication figure</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst gallery</span><span class="desc">List all plot types</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst errors</span><span class="desc">Common mistakes + fixes</span></div>
+    <div class="cli-card"><span class="cmd">scianalyst info</span><span class="desc">System overview</span></div>
+  </div>
+</div>
+
+<!-- Installation -->
+<div class="section section-alt">
+  <h2>Get Started<span class="subtitle">One command, zero configuration</span></h2>
+  <div class="code-block" style="background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:20px 28px;font-family:var(--mono);font-size:0.85em;">
+    <span style="color:var(--text-light);"># Install</span><br>
+    pip install scianalyst<br><br>
+    <span style="color:var(--text-light);"># Or with full scientific stack</span><br>
+    pip install <span style="color:var(--accent);">"scianalyst[full]"</span><br><br>
+    <span style="color:var(--text-light);"># Verify</span><br>
+    scianalyst version
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <div class="social">
+    <a href="https://github.com/SaveenaSolanki/SciAnalyst">GitHub</a>
+    <a href="https://scianalyst.readthedocs.io/">Docs</a>
+    <a href="https://pypi.org/project/scianalyst/">PyPI</a>
+  </div>
+  <p>MIT License · SciAnalyst v0.2.0 · Built with ❤️ for open science</p>
+</div>
+
+<script>
+// Gallery data
+const plots = [
+  {name:"Raincloud", img:"../docs/source/_static/gallery/plot_raincloud.svg", cat:"distribution", 
+   code:"sa.raincloud(data, x='species', y='body_mass_g')", desc:"Violin + box + individual points"},
+  {name:"Half Violin", img:"../docs/source/_static/gallery/plot_half_violin.svg", cat:"distribution",
+   code:"sa.half_violin(data, x='group', y='value')", desc:"Mirrored two-group density comparison"},
+  {name:"Ridgeline", img:"../docs/source/_static/gallery/plot_ridgeline.svg", cat:"distribution",
+   code:"sa.ridgeline(data, x='value', y='group')", desc:"Stacked densities (joyplot)"},
+  {name:"ECDF", img:"../docs/source/_static/gallery/plot_ecdf.svg", cat:"distribution",
+   code:"sa.ecdf(data, x='value', hue='group')", desc:"Empirical CDF with KS tests"},
+  {name:"Boxen", img:"../docs/source/_static/gallery/plot_boxen.svg", cat:"distribution",
+   code:"sa.boxen(data, x='group', y='value')", desc:"Letter-value plot for large n"},
+  {name:"Mirrored Density", img:"../docs/source/_static/gallery/plot_mirrored_density.svg", cat:"distribution",
+   code:"sa.mirrored_density(d1, d2, labels=['A','B'])", desc:"Side-by-side density comparison"},
+  {name:"Histogram", img:"../docs/source/_static/gallery/plot_histogram.svg", cat:"distribution",
+   code:"sa.distribution_histogram(data, x='value')", desc:"Histogram with normal fit"},
+
+  {name:"Box + Violin + Beeswarm", img:"../docs/source/_static/gallery/plot_box_violin_beeswarm.svg", cat:"comparison",
+   code:"sa.box_violin_beeswarm(data, x='group', y='value')", desc:"Full group comparison"},
+  {name:"Paired Dot", img:"../docs/source/_static/gallery/plot_paired_dot.svg", cat:"comparison",
+   code:"sa.paired_dot(data, x='time', y='value', subject='id')", desc:"Before/after with trajectories"},
+  {name:"Dumbbell", img:"../docs/source/_static/gallery/plot_dumbbell.svg", cat:"comparison",
+   code:"sa.dumbbell(data, pairs_col, value_col)", desc:"Per-item before/after comparison"},
+  {name:"Slopegraph", img:"../docs/source/_static/gallery/plot_slopegraph.svg", cat:"comparison",
+   code:"sa.slopegraph(data, x='time', y='value', subject='id')", desc:"Individual trajectories"},
+  {name:"Bump Chart", img:"../docs/source/_static/gallery/plot_bump_chart.svg", cat:"comparison",
+   code:"sa.bump_chart(data, time_col, rank_col, id_col)", desc:"Rank evolution across conditions"},
+
+  {name:"Scatter + Regression", img:"../docs/source/_static/gallery/plot_scatter.svg", cat:"correlation",
+   code:"sa.scatter_regression(data, x='x', y='y')", desc:"Correlation with CI band"},
+  {name:"Correlation Heatmap", img:"../docs/source/_static/gallery/plot_correlation_heatmap.svg", cat:"correlation",
+   code:"sa.correlation_heatmap(data)", desc:"Full correlation matrix"},
+  {name:"Split-Triangle Heatmap", img:"../docs/source/_static/gallery/plot_split_heatmap.svg", cat:"correlation",
+   code:"sa.split_heatmap(data)", desc:"Upper=Pearson, Lower=Spearman"},
+  {name:"Bubble Heatmap", img:"../docs/source/_static/gallery/plot_bubble_heatmap.svg", cat:"correlation",
+   code:"sa.bubble_heatmap(data)", desc:"Colour=effect, size=significance"},
+  {name:"Pair Matrix", img:"../docs/source/_static/gallery/plot_pair_matrix.svg", cat:"correlation",
+   code:"sa.pair_matrix(data)", desc:"r + density + scatter"},
+
+  {name:"Critical Difference", img:"../docs/source/_static/gallery/plot_critical_difference.svg", cat:"benchmark",
+   code:"sa.critical_difference(ranks, labels)", desc:"Statistical significance of rankings"},
+  {name:"Win-Tie-Loss", img:"../docs/source/_static/gallery/plot_win_tie_loss.svg", cat:"benchmark",
+   code:"sa.win_tie_loss(matrix, rows, cols)", desc:"Head-to-head comparison matrix"},
+  {name:"Perf. Landscape", img:"../docs/source/_static/gallery/plot_performance_landscape.svg", cat:"benchmark",
+   code:"sa.performance_landscape(x, y, z)", desc:"Complexity × diversity × performance"},
+
+  {name:"State Compass", img:"../docs/source/_static/gallery/plot_state_compass.svg", cat:"advanced",
+   code:"sa.state_compass(disease, healthy, ...)", desc:"Perturbation geometry (SynMol)"},
+  {name:"Embedding + Marginals", img:"../docs/source/_static/gallery/plot_embedding.svg", cat:"advanced",
+   code:"sa.embedding_scatter(X, y, marginal='density')", desc:"PCA/UMAP with KDE marginals"},
+  {name:"Circular Heatmap", img:"../docs/source/_static/gallery/plot_circular_heatmap.svg", cat:"advanced",
+   code:"sa.circular_heatmap(values)", desc:"Concentric multi-metric rings"},
+  {name:"UpSet", img:"../docs/source/_static/gallery/plot_upset.svg", cat:"advanced",
+   code:"sa.upset_plot(sets)", desc:"Set intersections for >3 sets"},
+  {name:"Sankey Flow", img:"../docs/source/_static/gallery/plot_sankey.svg", cat:"advanced",
+   code:"sa.sankey_flow(stages, widths)", desc:"Information/contribution flow"},
+  {name:"Molecular Attribution", img:"../docs/source/_static/gallery/plot_molecular_attribution.svg", cat:"advanced",
+   code:"sa.molecular_attribution(atoms, bonds, imp)", desc:"Atom-level importance map"},
+];
+
+// Recommendations data
+const recommendations = {
+  "2groups": {title: "Raincloud or Box+Violin+Beeswarm", desc: "Mann-Whitney U test (non-normal) or Welch's t-test (normal). Cohen's d effect size with 95% CI. Show ALL individual points — Nature forbids bars for n<10.", code: "sa.raincloud(data, x='group', y='value')"},
+  "3groups": {title: "Box + Violin + Beeswarm", desc: "Kruskal-Wallis test with Dunn's post-hoc (or ANOVA + Tukey if normal). Epsilon-squared effect size. Violin shows density, box shows quartiles, points show every observation.", code: "sa.box_violin_beeswarm(data, x='group', y='value')"},
+  "paired": {title: "Paired Dot Plot + Raincloud", desc: "Wilcoxon signed-rank test (or paired t-test if normal). Median paired difference with 95% bootstrap CI. Every subject gets one connecting line.", code: "sa.paired_dot(data, x='time', y='value', subject='subject_id')"},
+  "correlation": {title: "Scatter + Regression", desc: "Spearman correlation (non-normal) or Pearson (normal). Rho/r with 95% CI. Linear regression line with 95% confidence band.", code: "sa.scatter_regression(data, x='x', y='y')"},
+  "manyvar": {title: "Pair Matrix or Split-Triangle Heatmap", desc: "Pearson r per pair with FDR correction. Upper=one metric, lower=another. Clustered by correlation.", code: "sa.split_heatmap(data, upper='pearson', lower='spearman')"},
+  "benchmark": {title: "Critical Difference Diagram + Win-Tie-Loss", desc: "Friedman test + Nemenyi post-hoc (paired by dataset). Kendall's W. NEVER treat 50 fold measurements as independent samples.", code: "sa.critical_difference(mean_ranks, labels)"},
+  "timeseries": {title: "Slopegraph + Error Ribbon", desc: "Mixed-effects model (subject as random effect). Show individual trajectories faintly, mean trajectory boldly.", code: "sa.slopegraph(data, x='time', y='value', subject='id')"},
+  "embedding": {title: "Embedding Scatter + Marginals", desc: "PERMANOVA for group separation. UMAP/PCA with marginal KDE densities. Beware: UMAP can create false clusters.", code: "sa.embedding_scatter(X, y=labels, marginal='density')"},
+  "survival": {title: "Kaplan-Meier + At-Risk Table", desc: "Log-rank test. Cox regression for adjusted HR. Schoenfeld residuals for PH assumption. At-risk table MANDATORY.", code: "sa.kaplan_meier(data, time='t', event='e', group='g')"},
+  "synergy": {title: "State Compass + Dose Landscape", desc: "Excess-over-additivity bootstrap test. Mixed-effects model. NEVER ignore cell-line context.", code: "sa.state_compass(disease, healthy, drug_a, drug_b, combo)"},
+};
+
+function updateRecommendation() {
+  const dt = document.getElementById('data-type').value;
+  const q = document.getElementById('question').value;
+  const result = document.getElementById('result');
+  const title = document.getElementById('result-title');
+  const content = document.getElementById('result-content');
+  
+  if (!dt) {
+    result.classList.remove('visible');
+    return;
+  }
+  
+  const rec = recommendations[dt];
+  if (rec) {
+    title.textContent = '🔄 ' + rec.title;
+    content.innerHTML = rec.desc + '<br><br><strong>Code:</strong> <code>' + rec.code + '</code>';
+    if (q) {
+      content.innerHTML += '<br><br><em>Question: "' + q + '" → matched to this analysis type.</em>';
+    }
+    result.classList.add('visible');
+  }
+}
+
+function filterGallery(cat) {
+  const grid = document.getElementById('gallery-grid');
+  const btns = document.querySelectorAll('.filter-btn');
+  btns.forEach(b => {
+    if (b.textContent.toLowerCase() === cat || (cat === 'all' && b.textContent.toLowerCase() === 'all')) {
+      b.style.background = 'var(--accent)'; b.style.color = 'white'; b.style.border = 'none';
+    } else {
+      b.style.background = 'var(--bg-alt)'; b.style.color = 'var(--text)'; b.style.border = '1px solid var(--border)';
+    }
+  });
+  
+  grid.innerHTML = '';
+  plots.filter(p => cat === 'all' || p.cat === cat).forEach(p => {
+    grid.innerHTML += `
+      <div class="gallery-card">
+        <img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22><rect width=%22300%22 height=%22200%22 fill=%22%23f5f5f5%22/><text x=%22150%22 y=%22100%22 text-anchor=%22middle%22 fill=%22%23999%22>${p.name}</text></svg>'">
+        <div class="info">
+          <h4>${p.name}</h4>
+          <p>${p.desc}</p>
+          <div class="code">${p.code}</div>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// Load gallery on page load
+filterGallery('all');
+
+// Auto-trigger if URL has params
+window.addEventListener('load', function() {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  if (q) document.getElementById('question').value = q;
+  updateRecommendation();
+});
+</script>
+</body>
+</html>
