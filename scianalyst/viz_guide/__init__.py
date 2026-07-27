@@ -325,3 +325,9 @@ def _general_guidance(question: str) -> PlotRecommendation:
             assumptions="Continuous variables, n > 10",
             alternatives=["Correlation heatmap", "Split-triangle heatmap"],
         )
+
+from .doctor import (
+    diagnose, find_problem, find_data_pattern, plot_decision_tree,
+    COMMON_ERRORS, BIO_PROBLEMS, DATA_PATTERNS,
+    PlotError, BioProblem, DataToPlot,
+)
