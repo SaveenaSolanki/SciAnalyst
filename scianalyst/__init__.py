@@ -18,7 +18,7 @@ from .plotting import (
     state_compass, embedding_scatter, circular_heatmap, upset_plot,
     sankey_flow, evidence_network, molecular_attribution,
     # Layout
-    multipanel, figure, save,
+    multipanel, figure, save, reset,
 )
 from .plotting.datasets import load_dataset, list_datasets
 from .plotting.style import set_palette, COLORS
