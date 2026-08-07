@@ -226,8 +226,11 @@ def _finalize(rec: AnalysisRecommendation, d: StatisticalDesign) -> None:
 
 def _design_summary(d: StatisticalDesign) -> dict[str, Any]:
     return {
+        "research_question": d.research_question,
         "outcome": d.outcome_variables,
+        "outcome_type": d.outcome_type,
         "predictor": d.predictor_variables,
+        "predictor_type": d.predictor_type,
         "groups": d.number_of_groups,
         "independent_or_paired": d.independent_or_paired,
         "experimental_unit": d.experimental_unit,
@@ -536,14 +539,15 @@ def report(rec: AnalysisRecommendation, design: Optional[StatisticalDesign] = No
 
     L = []
     A = L.append
+    ds = rec.design_summary
     A("### Statistical question")
-    A(design.research_question if design and design.research_question else
-      rec.null_hypothesis.replace("The ", "Does the ") + "?")
+    q = (design.research_question if design and design.research_question
+         else ds.get("research_question") or rec.null_hypothesis or "—")
+    A(q)
     A("")
     A("### Design recognized")
-    ds = rec.design_summary
-    A(f"- Outcome: {', '.join(ds['outcome']) or '—'} ({design.outcome_type if design else ''})")
-    A(f"- Predictor: {', '.join(ds['predictor']) or '—'} ({design.predictor_type if design else ''})")
+    A(f"- Outcome: {', '.join(ds['outcome']) or '—'} ({ds.get('outcome_type') or ''})")
+    A(f"- Predictor: {', '.join(ds['predictor']) or '—'} ({ds.get('predictor_type') or ''})")
     A(f"- Groups: {ds['groups'] or '—'}")
     A(f"- Independent/paired: {ds['independent_or_paired'] or '—'}")
     A(f"- Experimental unit: {ds['experimental_unit'] or '—'}")
