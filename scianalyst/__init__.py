@@ -25,3 +25,19 @@ from .plotting import (
     state_compass, embedding_scatter, circular_heatmap, upset_plot,
     sankey_flow, molecular_attribution, mirrored_density, evidence_network,
 )
+
+from . import scistats  # noqa: E402  (decision trees + real-statistics examples)
+
+from .scistats import (  # noqa: E402
+    recommend_inference, walk, describe_test, tree_to_dict,
+    INFERENCE_TREE, UNIVARIATE_TREE,
+    summary_stats, percentile_inc, percentile_exc, percentrank_inc,
+    percentrank_exc, frequency_table_stats, weighted_mean, weighted_median,
+    geomean, harmean, shannon_index, brillouin_index, simpson_index,
+    diversity_summary, roc_auc_from_counts, auc_hanley_mcneil_se,
+    classification_accuracy, mean_sd_fences, trimmed_mean, winsorized_mean,
+    huber_m_estimator, tukey_biweight, harrell_davis_quantile,
+    power_t_test_n, bonferroni_alpha, sidak_alpha, benjamini_hochberg,
+    benjamini_yekutieli, holm_bonferroni, hochberg, multiple_testing_summary,
+    gamma_fn,
+)

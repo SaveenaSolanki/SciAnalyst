@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/badge/pypi-v0.2.0-blue?logo=pypi&logoColor=white&style=flat-square)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white&style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-36/36-green?logo=pytest&style=flat-square)]()
+[![Tests](https://img.shields.io/badge/tests-69/69-green?logo=pytest&style=flat-square)]()
 
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready
@@ -134,6 +134,70 @@ Time series                         → Slopegraph + Mixed-effects
 Benchmarking (models × datasets)   → Critical Difference + Friedman
 High-dimensional                    → Embedding Scatter + PCA/UMAP
 ```
+
+## 📊 Statistics & Inference
+
+SciAnalyst ships a full statistics layer built from three reference resources:
+
+| Resource | What it contributes |
+|----------|--------------------|
+| **Methods of Statistical Inference** (decision tree) | The complete one-sample / two-sample / ANOVA / regression / categorical / survival / incidence-rate test-selection tree, with book page references |
+| **Real Statistics Using Excel — Examples Workbook (Basics)** by Charles Zaiontz | Verified example datasets & numerical targets: summary statistics, Excel-compatible percentiles, ROC/AUC, diversity indices, power tables, multiple-testing corrections, outlier fences, Gamma function |
+| **Decision Tree: Inferential Statistics** (A. Grosofsky, Beloit College) | Compact univariate tree: nominal / ordinal / interval-ratio × between / within subjects |
+
+### Choose your test from the decision tree
+
+```python
+import scianalyst as sa
+
+# One-sample problem, normal data, variance unknown → one-sample t test
+rec = sa.recommend_inference(
+    n_variables="one", one_sample=True, normality=True, variance_known=False)
+print(rec["recommendation"]["test"])        # "One-sample t test"
+print(rec["recommendation"]["assumptions"])
+print(rec["recommendation"]["code"])        # scipy snippet
+
+# Survival: several risk factors, non-Weibull → Cox PH
+rec = sa.recommend_inference(n_variables="two", survival="risk_factors", weibull=False)
+
+# Compact univariate tree (Grosofsky): 2 independent groups, non-normal
+rec = sa.recommend_inference(tree="univariate", n_variables="two",
+                             variable_types="one_nom_one_int",
+                             samples_independent=True, normality=False)
+```
+
+### Verified real-statistics functions
+
+Every function below is verified numerically against the Real Statistics examples workbook (see `scianalyst/tests/test_scistats.py`):
+
+```python
+s = sa.summary_stats([23, 38, 45, 21, 17, 21, 8, 61, 21, 52, 32])
+# mean 30.82, median 23, skewness 0.625, kurtosis -0.547, MAD 9, ...
+
+sa.percentile_inc(x, 0.25)          # Excel-compatible PERCENTILE.INC
+sa.percentile_exc(x, 0.25)          # Excel-compatible PERCENTILE.EXC
+sa.percentrank_inc(x, v)            # Excel-compatible PERCENTRANK.INC
+sa.shannon_index([5, 8, 6, 2, 4])   # Shannon H' (base 10) = 0.6620
+sa.brillouin_index([12, 14, 1, 2, 3])  # Brillouin H = 0.4600 (base 10)
+sa.simpson_index([12, 14, 1, 2, 3])    # Simpson D = 0.3457
+sa.roc_auc_from_counts(lives, dies)    # empirical ROC AUC
+sa.auc_hanley_mcneil_se(auc, n1, n2)   # Hanley-McNeil SE
+sa.mean_sd_fences(x, k=2.5)            # parametric outlier fences
+sa.harrell_davis_quantile(x, 0.5)      # robust quantile (Harrell-Davis)
+sa.huber_m_estimator(x)                # robust location
+sa.tukey_biweight(x)                   # robust location
+sa.power_t_test_n(power=0.8, effect_size=0.2)  # → 199 (one-sample t, α=0.05)
+sa.multiple_testing_summary(pvals)     # Bonferroni / Sidák / Holm / Hochberg / BH / BY
+sa.gamma_fn(0.5)                       # Γ(0.5) = 1.7725
+```
+
+> ⚠️ **Conventions**: the workbook computes Shannon & Brillouin indices in **base 10** (pass `base=math.e` for natural-log definitions); the *Power* sheet values are **one-sample / paired** t-test sample sizes; the ROC AUC uses the empirical (step) convention with FPR from cumulative survivors.
+
+### 🧮 Interactive chooser
+
+Try the guided [Chart Chooser & Stats Chooser](https://saveenasolanki.github.io/SciAnalyst/chooser.html) — it implements both decision trees as interactive Q&A wizards (JavaScript, no server).
+
+**Sources & attribution:** *Methods of Statistical Inference* decision tree (page refs follow the BMJ “Statistics at Square One” style); *Real Statistics Using Excel — Examples Workbook (Basics)*, Charles Zaiontz, © 2013–2022 (https://real-statistics.com); *Decision Tree: Inferential Statistics*, Alexis Grosofsky, Ph.D., Beloit College (revised 1/09). The raw PDF/XLSX/PNG resources are not redistributed in this repository; the derived trees, examples and tests are original code.
 
 ## 📐 A4 & Publication Specs
 
