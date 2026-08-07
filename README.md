@@ -13,6 +13,10 @@
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready
 
+<p align="center">
+  <img src="SciAnalyst.png" alt="SciAnalyst overview" width="100%">
+</p>
+
 </div>
 
 ---
