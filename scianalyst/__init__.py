@@ -27,6 +27,7 @@ from .plotting import (
 )
 
 from . import scistats  # noqa: E402  (decision trees + real-statistics examples)
+from . import stattest  # noqa: E402  (StatTest inference chooser: Mode A + Mode B)
 
 from .scistats import (  # noqa: E402
     recommend_inference, walk, describe_test, tree_to_dict,

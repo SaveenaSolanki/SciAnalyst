@@ -11,3 +11,7 @@ Visit: https://saveenasolanki.github.io/SciAnalyst/
   Beloit College univariate inferential-statistics tree; data in `js/trees.js`,
   generated from `scianalyst/scistats` so the web wizards stay in sync with
   the Python package)
+- [`stattest.html`](stattest.html) — **StatTest: Statistical Inference Chooser**
+  (expert-consultant wizard + 15 worked examples teaching how to choose the
+  right statistical test; mirrors the deterministic routing of
+  `scianalyst/stattest`)

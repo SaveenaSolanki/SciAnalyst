@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StatTest — Statistical Inference Chooser</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+<style>
+  :root { --accent:#0e7490; --accent2:#7c3aed; }
+  .wiz-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:16px 0; }
+  .wiz-field { background:var(--bg-alt); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .wiz-field label { display:block; font-size:0.85em; font-weight:600; margin-bottom:6px; color:var(--text-light); }
+  .wiz-field select, .wiz-field input {
+    width:100%; font-family:inherit; font-size:0.95em; padding:9px 10px;
+    border-radius:8px; border:1px solid var(--border); background:#fff; color:var(--text);
+  }
+  .big-btn { background:var(--accent); color:#fff; border:none; padding:12px 26px;
+    border-radius:10px; font-weight:700; font-size:1em; cursor:pointer; margin:8px 0 0; }
+  .big-btn:hover { filter:brightness(1.08); }
+  .rec-card { border:2px solid var(--accent); border-radius:14px; padding:20px 24px;
+    background:linear-gradient(180deg,#f0fafc,#fff); margin:16px 0; }
+  .rec-card .test-name { font-size:1.3em; font-weight:800; color:var(--accent); }
+  .badge { display:inline-block; font-size:0.78em; font-weight:600; border-radius:20px;
+    padding:3px 10px; background:var(--bg-alt); border:1px solid var(--border); margin:2px; }
+  .ex-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:16px; }
+  .ex-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px 20px;
+    cursor:pointer; transition:all .15s; }
+  .ex-card:hover { border-color:var(--accent); box-shadow:0 4px 16px rgba(14,116,144,.12); }
+  .ex-card h3 { margin:0 0 6px; font-size:1.02em; }
+  .ex-card .tag { font-size:0.75em; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+  .ex-card .answer { font-size:0.92em; margin-top:6px; }
+  .ex-detail { display:none; margin-top:10px; font-size:0.9em; line-height:1.6; }
+  .ex-card.open .ex-detail { display:block; }
+  .ex-detail .wrong { color:#b91c1c; }
+  .ex-detail .right { color:#047857; font-weight:600; }
+  .hier { background:var(--bg-alt); border:1px solid var(--border); border-radius:12px;
+    padding:16px 20px; font-family:var(--mono); font-size:0.85em; line-height:1.9; margin:14px 0; }
+  .hier b { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo"><span>🧮</span> StatTest <span style="font-size:0.6em;background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:4px;margin-left:6px;">v1.0</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="chooser.html">Choosers</a>
+    <a href="#wizard">Wizard</a>
+    <a href="#examples">Examples</a>
+    <a href="https://github.com/SaveenaSolanki/SciAnalyst" class="github-btn">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </nav>
+</div>
+
+<div class="hero" style="padding-bottom:34px;">
+  <div class="badges">
+    <img src="https://img.shields.io/badge/StatTest-v1.0-0e7490" alt="StatTest">
+    <img src="https://img.shields.io/badge/modes-2%20(A%20%2B%20B)-green" alt="modes">
+    <img src="https://img.shields.io/badge/tests-30%2B-blue" alt="registry">
+  </div>
+  <h1>StatTest — Statistical Inference Chooser</h1>
+  <p>An expert-consultant-style decision engine. Given your scientific question, experimental design and variables,
+  it recommends the primary analysis, robust alternative, effect size, assumptions, post-hoc corrections,
+  visualization and a manuscript-ready methods sentence. <strong>The design and estimand come first — never "is the data normal?"</strong></p>
+  <div class="hier">
+    <b>SCIENTIFIC QUESTION</b> → <b>EXPERIMENTAL DESIGN</b> → <b>EXPERIMENTAL UNIT</b> → <b>OUTCOME TYPE</b> →
+    <b>DEPENDENCE / PAIRING / HIERARCHY</b> → <b>PREDICTORS</b> → <b>DISTRIBUTION</b> → <b>MODEL</b> →
+    <b>DIAGNOSTICS</b> → <b>EFFECT SIZE + CI</b> → <b>MULTIPLE TESTING / POST-HOC</b> → <b>VISUALIZATION</b> → <b>INTERPRETATION</b>
+  </div>
+</div>
+
+<!-- ================= WIZARD ================= -->
+<div class="section" id="wizard">
+  <h2>Interactive Wizard<span class="subtitle">Answer the design questions — get the analysis</span></h2>
+  <p class="lead">This mirrors the deterministic routing engine in <code>scianalyst.stattest</code>. If essential information is missing, the engine says so instead of guessing.</p>
+
+  <div class="wiz-grid">
+    <div class="wiz-field" style="grid-column:1/-1;">
+      <label for="w-q">Research question (optional — we auto-detect the inferential goal)</label>
+      <input id="w-q" type="text" placeholder="e.g., Does drug X improve overall survival compared with placebo?" value="">
+    </div>
+    <div class="wiz-field">
+      <label for="w-outcome">Outcome variable type</label>
+      <select id="w-outcome">
+        <option value="">— select —</option>
+        <option value="continuous">Continuous (e.g., expression, weight)</option>
+        <option value="binary">Binary (yes/no, responder)</option>
+        <option value="count">Count (events, mutations)</option>
+        <option value="ordinal">Ordinal (Likert, grade)</option>
+        <option value="nominal">Nominal categorical</option>
+        <option value="time_to_event">Time-to-event (survival)</option>
+        <option value="rate">Rate (events / person-time)</option>
+      </select>
+    </div>
+    <div class="wiz-field">
+      <label for="w-groups">Number of groups / conditions</label>
+      <select id="w-groups">
+        <option value="">— select —</option>
+        <option value="1">One sample (vs a reference)</option>
+        <option value="2">Two groups</option>
+        <option value="3">3+ groups</option>
+        <option value="0">None — association / prediction</option>
+      </select>
+    </div>
+    <div class="wiz-field">
+      <label for="w-pairing">Are observations independent, paired, or repeated?</label>
+      <select id="w-pairing">
+        <option value="">— select —</option>
+        <option value="independent">Independent (different units per group)</option>
+        <option value="paired">Paired / matched (same unit, 2 measurements)</option>
+        <option value="repeated">Repeated (same unit, 3+ measurements / time points)</option>
+      </select>
+    </div>
+    <div class="wiz-field">
+      <label for="w-nbio">Biological replicates (experimental units)?</label>
+      <input id="w-nbio" type="number" min="1" placeholder="e.g., 6 mice per group">
+    </div>
+    <div class="wiz-field">
+      <label for="w-meas">Total measurements (rows)?</label>
+      <input id="w-meas" type="number" min="1" placeholder="e.g., 300 cells">
+    </div>
+    <div class="wiz-field">
+      <label for="w-cov">Covariates / confounders to adjust for?</label>
+      <select id="w-cov">
+        <option value="no">No</option>
+        <option value="yes">Yes</option>
+      </select>
+    </div>
+    <div class="wiz-field">
+      <label for="w-multi">How many hypotheses in total?</label>
+      <input id="w-multi" type="number" min="1" placeholder="e.g., 1 (or 500 for genomics)">
+    </div>
+  </div>
+  <button class="big-btn" onclick="runWizard()">🧮 Get recommendation</button>
+
+  <div id="wiz-result"></div>
+</div>
+
+<!-- ================= EXAMPLES ================= -->
+<div class="section section-alt" id="examples">
+  <h2>How to Choose Your Statistical Test<span class="subtitle">15 worked examples — the common traps and the right answers</span></h2>
+  <p class="lead">Click any card to see the full reasoning: the design recognized, the recommended analysis,
+  what <em>not</em> to do, the effect size, and a methods-ready sentence.</p>
+  <div class="ex-grid" id="ex-grid"></div>
+</div>
+
+<div class="footer">
+  <div class="social">
+    <a href="https://github.com/SaveenaSolanki/SciAnalyst">GitHub</a>
+    <a href="chooser.html">Chart &amp; Stats Chooser</a>
+    <a href="index.html">Home</a>
+  </div>
+  <p>MIT License · StatTest v1.0 · Built on the Methods of Statistical Inference decision tree, modernised (Welch default, no normality-test gates, mixed models for hierarchy).</p>
+</div>
+
+<script>
+/* ================= deterministic routing (mirrors scianalyst.stattest) ================= */
+const GOAL_HINTS = [
+  [/survival|hazard|censored|kaplan|overall survival|progression|death/i, 'survival'],
+  [/incidence|person-year|person-time|rate ratio/i, 'incidence'],
+  [/agree|kappa|reproducib|bland|icc|inter-rater/i, 'agreement'],
+  [/predict|regression|risk factor|odds of|probability of|readmission/i, 'predict'],
+  [/associat|correlat|related to|relationship between/i, 'association'],
+  [/contingency|chi-square|independence of|enrichment/i, 'categorical'],
+  [/proportion|percentage|success rate|response rate|binomial/i, 'proportions'],
+  [/paired|matched|before|pre-post|cross-over|within-subject/i, 'paired'],
+  [/more than two|three groups|three treatments|among (3|three)|anova/i, 'multigroup'],
+  [/two groups|between groups|treated vs|treated versus|drug vs|mutant vs|case vs|differ between/i, 'twogroups'],
+  [/one-sample|reference value|against a known|population mean/i, 'onesample'],
+  [/estimate|confidence interval for|prevalence/i, 'estimate'],
+];
+
+function detectGoal(q) {
+  if (!q) return null;
+  for (const [re, g] of GOAL_HINTS) if (re.test(q)) return g;
+  return null;
+}
+
+const TESTS = {
+  welch_t: {name:'Welch two-sample t-test', es:'Hedges\' g (95% CI)', why:'Default for two independent groups — robust to unequal variances and unequal n; no F/Levene gate required.', alt:'Mann-Whitney U (when mean comparison is unsuitable — not simply "the nonparametric t-test")', viz:'Boxplot + individual points · violin+points · estimation plot', methods:'Between-group differences were assessed using two-sided Welch\u2019s t-tests, which do not assume equal variances. Effect sizes were reported as Hedges\u2019 g with 95% confidence intervals.', code:'scipy.stats.ttest_ind(g1, g2, equal_var=False)'},
+  paired_t: {name:'Paired t-test', es:'Cohen\u2019s dz + mean paired difference (95% CI)', why:'Same units measured twice — analyze WITHIN-PAIR differences; independence is across pairs.', alt:'Wilcoxon signed-rank (non-normal differences) · sign/permutation test', viz:'Paired dot/line plot (one line per subject)', methods:'Paired observations were compared with a two-sided paired t-test on within-pair differences; the mean paired difference and its 95% confidence interval are reported.', code:'scipy.stats.ttest_rel(before, after)'},
+  welch_anova: {name:'Welch ANOVA (omnibus)', es:'η² / ω²', why:'3+ independent groups — omnibus test first, then corrected post-hocs. Never three uncorrected pairwise t-tests.', alt:'Kruskal-Wallis + Dunn (rank-based)', posthoc:'Games-Howell (Welch) / Dunn (KW) with Benjamini-Hochberg correction', viz:'Box/violin + raw data per group', methods:'Group differences were assessed using two-sided Welch-ANOVA followed, where significant, by Games-Howell multiple-comparison tests with Benjamini-Hochberg correction.', code:'pg.welch_anova(...) → pg.pairwise_gameshowell(...)'},
+  mixed: {name:'Linear mixed-effects model', es:'Fixed-effect estimate (95% CI)', why:'Repeated/hierarchical observations violate independence; the model uses the experimental unit as the random effect. The experimental unit — not raw measurements — determines inferential n.', alt:'Repeated-measures ANOVA (simple designs) · GEE', viz:'Spaghetti plot · predicted trajectories', methods:'Data were analyzed with linear mixed-effects models including random intercepts for the experimental unit; fixed effects are reported with 95% confidence intervals.', code:'smf.mixedlm("y ~ x", data=df, groups=df["subject"]).fit()'},
+  survival: {name:'Kaplan-Meier + log-rank, then Cox PH', es:'Hazard ratio (95% CI)', why:'Censored survival times must never be analyzed with t-tests; survival methods use time + event indicator.', alt:'Stratified Cox · AFT model · restricted mean survival time', viz:'KM curves with number-at-risk table · forest of HRs', methods:'Survival distributions were compared using the log-rank test and hazard ratios estimated with Cox proportional-hazards regression, with 95% confidence intervals.', code:'lifelines.logrank_test(...); CoxPHFitter().fit(df, duration_col="t", event_col="e")'},
+  fisher: {name:'Fisher\u2019s exact test', es:'Odds ratio (95% CI)', why:'Sparse 2×2 tables: expected counts < 5 make asymptotic χ² unreliable.', alt:'χ² (adequate expected counts) · Monte-Carlo χ²', viz:'Mosaic plot · proportion plot', methods:'Proportions were compared using Fisher\u2019s exact test; odds ratios are reported with 95% confidence intervals.', code:'scipy.stats.fisher_exact(table)'},
+  chi2: {name:'χ² test of independence', es:'Cramér\u2019s V / φ', why:'Two categorical variables form a contingency table; χ² applies when expected counts are adequate.', alt:'Fisher\u2019s exact (sparse) · Cochran-Armitage (ordered trend)', viz:'Mosaic plot · grouped proportion bars', methods:'Categorical association was assessed with a χ² test of independence; Cramér\u2019s V is reported as the effect size.', code:'scipy.stats.chi2_contingency(table)'},
+  mcnemar: {name:'McNemar\u2019s test', es:'Paired odds ratio', why:'Paired binary outcomes — an ordinary χ² would wrongly treat the two measurements per subject as independent.', alt:'Exact McNemar (small discordant counts)', viz:'Paired proportion plot', methods:'Paired binary outcomes were compared with McNemar\u2019s test; the paired odds ratio is reported with a 95% confidence interval.', code:'chi2 = (b-c)**2/(b+c); scipy.stats.chi2.sf(chi2, 1)'},
+  corr: {name:'Pearson r (or Spearman ρ)', es:'r / ρ with 95% CI', why:'Association between two continuous variables. Correlation ≠ causation — use "associated with" language for observational data.', alt:'Spearman ρ (monotonic, ordinal, outliers) · Kendall τ', viz:'Scatter + regression line with CI band', methods:'The linear association was quantified with Pearson\u2019s correlation r and its 95% confidence interval.', code:'scipy.stats.pearsonr(x, y) / spearmanr(x, y)'},
+  logistic: {name:'Logistic regression', es:'Odds ratios (95% CI)', why:'Binary outcome + predictors → logistic model; don\u2019t run linear regression on a 0/1 outcome.', alt:'Firth penalized logistic (separation) · decision-tree model', viz:'Forest plot of ORs · calibration plot', methods:'The binary outcome was modeled with logistic regression; odds ratios with 95% confidence intervals are reported.', code:'statsmodels.Logit(y, X).fit()'},
+  poisson: {name:'Poisson regression', es:'Rate ratios (95% CI)', why:'Count outcome → Poisson; check overdispersion (mean ≈ variance) — if violated, negative-binomial.', alt:'Negative-binomial regression · zero-inflated models', viz:'Forest of rate ratios · residual diagnostics', methods:'Count outcomes were modeled with Poisson regression; rate ratios with 95% CIs are reported, with overdispersion checked.', code:'sm.GLM(y, X, family=sm.families.Poisson()).fit()'},
+  ordinal: {name:'Ordinal logistic regression', es:'Cumulative odds ratios', why:'Ordinal outcome — don\u2019t blindly treat as continuous; proportional-odds model respects the ordering.', alt:'Kruskal-Wallis (no adjustment) · multinomial (no ordering)', viz:'Forest plot · predicted category probabilities', methods:'The ordinal outcome was modeled with ordinal logistic regression; cumulative odds ratios with 95% CIs are reported.', code:'statsmodels OrderedModel(y, X).fit()'},
+  kappa: {name:'Cohen\u2019s κ (or ICC for continuous)', es:'κ / ICC with CI', why:'Agreement is NOT correlation. Pearson r is inflated by systematic bias; κ/ICC/Bland-Altman quantify agreement.', alt:'Weighted κ · Fleiss κ (3+ raters) · Bland-Altman', viz:'Confusion matrix · Bland-Altman plot', methods:'Inter-rater agreement was assessed with Cohen\u2019s kappa.', code:'sklearn.metrics.cohen_kappa_score(r1, r2)'},
+  rate: {name:'Poisson-based rate inference', es:'Incidence rate ratio (95% CI)', why:'Events over person-time: rate methods respect exposure time; t-tests on crude rates ignore it.', alt:'Negative-binomial (overdispersion) · exact rate tests', viz:'Rate plot with CIs · forest of rate ratios', methods:'Incidence rates were compared using Poisson-based rate methods; rate ratios are reported with 95% confidence intervals.', code:'sm.GLM(events, X, family=Poisson(), offset=np.log(exposure)).fit()'},
+  ancova: {name:'ANCOVA / regression with covariates', es:'Adjusted mean difference / partial η²', why:'Confounders must enter the model — an unadjusted comparison may be confounded. Check homogeneity of regression slopes.', alt:'Mixed model · stratified analysis', viz:'Adjusted means with CI · slope plot', methods:'Group differences were assessed by ANCOVA adjusting for covariates; adjusted means with 95% CIs are reported.', code:'sm.OLS(y, X_combined).fit()  # y ~ group + covariate'},
+  fdr: {name:'FDR correction (Benjamini-Hochberg)', es:'q-values + per-test effect sizes', why:'With many hypotheses, raw p < 0.05 selection is invalid; BH controls the false discovery rate. Report q-values.', alt:'Holm / Bonferroni (strong FWER) · BY (dependence)', viz:'Volcano plot (effect vs −log10 q)', methods:'Where multiple comparisons were performed, P values were adjusted using the Benjamini-Hochberg false-discovery-rate procedure.', code:'statsmodels.stats.multitest.multipletests(pvals, method="fdr_bh")'},
+  onesample_t: {name:'One-sample t-test', es:'Mean difference + Cohen\u2019s dz (95% CI)', why:'One sample vs a reference value; variance estimated from the data (z-test only if σ truly known — rare).', alt:'Wilcoxon signed-rank · sign test · bootstrap', viz:'Histogram + KDE with reference line · Q-Q plot', methods:'The population mean was compared with the reference value using a two-sided one-sample t-test; the mean difference and its 95% confidence interval are reported.', code:'scipy.stats.ttest_1samp(x, popmean=mu0)'},
+  glm: {name:'GLMM / GEE', es:'Fixed-effect estimates (OR/RR)', why:'Hierarchical or repeated data with non-continuous outcomes: model the dependence, don\u2019t ignore it.', alt:'Aggregated model · marginal GEE', viz:'Predicted means · spaghetti plot', methods:'Data were analyzed with generalized linear mixed models accounting for the hierarchical design.', code:'statsmodels MixedLM / GEE (or R: glmmTMB)'},
+};
+
+/* ================= wizard routing ================= */
+function route() {
+  const outcome = document.getElementById('w-outcome').value;
+  const groups = document.getElementById('w-groups').value;
+  const pairing = document.getElementById('w-pairing').value;
+  const nbio = parseInt(document.getElementById('w-nbio').value || '0', 10);
+  const meas = parseInt(document.getElementById('w-meas').value || '0', 10);
+  const cov = document.getElementById('w-cov').value;
+  const multi = parseInt(document.getElementById('w-multi').value || '1', 10);
+  const q = document.getElementById('w-q').value;
+  const goal = detectGoal(q);
+
+  const warnings = [];
+  if (nbio > 0 && meas > 3 * nbio) warnings.push(`⚠️ Pseudoreplication risk: ${meas} measurements from only ${nbio} experimental units — the unit, not the measurement count, determines inferential n. Aggregate technical replicates or use a mixed model.`);
+  if (multi > 10) warnings.push(`⚠️ ${multi} hypotheses: correct for multiplicity (BH-FDR) and report q-values.`);
+
+  let key = null, conf = 'MODERATE';
+  if ((outcome === 'time_to_event' || goal === 'survival')) key = 'survival';
+  else if (outcome === 'rate' || goal === 'incidence') key = 'rate';
+  else if (pairing === 'repeated' || (goal === 'paired' && groups === '3')) key = 'mixed';
+  else if (goal === 'agreement') key = 'kappa';
+  else if (goal === 'predict') key = outcome === 'binary' ? 'logistic' : (outcome === 'count' ? 'poisson' : (outcome === 'ordinal' ? 'ordinal' : 'logistic'));
+  else if (goal === 'association') key = 'corr';
+  else if (goal === 'categorical') key = 'chi2';
+  else if (groups === '1') key = 'onesample_t';
+  else if (groups === '2') {
+    if (outcome === 'binary') key = pairing === 'paired' ? 'mcnemar' : 'fisher';
+    else if (pairing === 'paired') key = 'paired_t';
+    else key = 'welch_t';
+  } else if (groups === '3') {
+    if (pairing === 'repeated') key = 'mixed';
+    else key = outcome === 'binary' ? 'chi2' : (outcome === 'count' ? 'poisson' : 'welch_anova');
+  } else if (groups === '0') {
+    if (multi > 10) key = 'fdr';
+    else if (outcome === 'continuous' || outcome === '') key = 'corr';
+  } else if (multi > 10 && !outcome) key = 'fdr';
+  else if (cov === 'yes') key = 'ancova';
+
+  if (!key) return { error: 'Missing essential design information — please complete the outcome type, group count and pairing questions.', conf: 'LOW' };
+  conf = (key && (outcome && groups && pairing || key === 'survival' || key === 'fdr' || key === 'corr' || key === 'kappa')) ? 'HIGH' : 'MODERATE';
+  return { key, warnings, conf, goal };
+}
+
+function runWizard() {
+  const r = route();
+  const box = document.getElementById('wiz-result');
+  if (r.error) {
+    box.innerHTML = `<div class="rec-card" style="border-color:#b91c1c;background:#fef2f2;">
+      <div class="test-name">❓ Cannot select a test yet</div>
+      <p>${r.error}</p><p><strong>Selection confidence: LOW</strong></p></div>`;
+    return;
+  }
+  const t = TESTS[r.key];
+  box.innerHTML = `
+  <div class="rec-card">
+    <div class="test-name">✅ ${t.name}</div>
+    <div><span class="badge">Effect size: ${t.es}</span>
+         <span class="badge">Confidence: ${r.conf}</span>
+         ${r.goal ? `<span class="badge">Detected goal: ${r.goal}</span>` : ''}</div>
+    <p style="margin:10px 0 4px;"><strong>Why:</strong> ${t.why}</p>
+    <p style="margin:4px 0;"><strong>Robust alternative:</strong> ${t.alt}</p>
+    ${t.posthoc ? `<p style="margin:4px 0;"><strong>Post-hoc:</strong> ${t.posthoc}</p>` : ''}
+    <p style="margin:4px 0;"><strong>Visualization:</strong> ${t.viz}</p>
+    <p style="margin:8px 0 4px;"><strong>Methods sentence:</strong><br><em>${t.methods}</em></p>
+    <strong>Code:</strong><code class="code-box">${t.code}</code>
+    ${r.warnings.map(w => `<p style="color:#b91c1c;font-size:0.9em;">${w}</p>`).join('')}
+  </div>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ================= example library ================= */
+const EXAMPLES = [
+  { tag: 'Two groups', q: 'Drug vs placebo, continuous endpoint', answer: 'Welch t-test',
+    wrong: 'Pooled Student t-test after a mandatory F-test of variances',
+    detail: 'Welch\u2019s t-test is the default for two independent groups: it is robust to unequal variances and unequal group sizes. The F-test-then-choose workflow is outdated — no variance gate is needed.',
+    key: 'welch_t' },
+  { tag: 'Paired data', q: 'Before/after treatment, same patients', answer: 'Paired t-test',
+    wrong: 'Independent-samples t-test',
+    detail: 'The two measurements come from the same subjects, so they are not independent. Analyze within-pair differences; check assumptions on the differences, not each condition separately.',
+    key: 'paired_t' },
+  { tag: '3+ groups', q: 'Three treatment arms, continuous endpoint', answer: 'Welch ANOVA → Games-Howell',
+    wrong: 'Three uncorrected pairwise t-tests',
+    detail: 'Run the omnibus test first. If significant, follow with Games-Howell (or Dunn after Kruskal-Wallis) and correct for multiplicity.',
+    key: 'welch_anova' },
+  { tag: 'Repeated measures', q: 'Same subjects measured at 4 visits', answer: 'Linear mixed model (or RM-ANOVA)',
+    wrong: 'Treating the 4 visits as 4 independent groups',
+    detail: 'Visits are nested within subjects — observations are correlated. Model the dependence (random intercept for subject).',
+    key: 'mixed' },
+  { tag: 'Pseudoreplication', q: '100 cells from each of 3 mice', answer: 'Mixed model, or aggregate to n = 3',
+    wrong: 'n = 300 independent samples',
+    detail: 'The mouse is the experimental unit. 300 cells from 3 mice ≠ 300 independent biological samples. Aggregate technical replicates or model the hierarchy.',
+    key: 'mixed' },
+  { tag: 'Survival', q: 'Time to death, censored follow-up', answer: 'Kaplan-Meier + log-rank + Cox',
+    wrong: 't-test on observed survival times',
+    detail: 'Censoring carries information; t-tests ignore it. Survival methods use the time + event indicator.',
+    key: 'survival' },
+  { tag: 'Sparse table', q: '2×2 table, expected counts < 5', answer: 'Fisher\u2019s exact test',
+    wrong: 'Asymptotic χ²',
+    detail: 'The χ² approximation fails with sparse expected counts; Fisher\u2019s exact test is appropriate.',
+    key: 'fisher' },
+  { tag: 'Association', q: 'Is height correlated with weight?', answer: 'Pearson r (or Spearman ρ)',
+    wrong: 'Concluding causation from a significant r',
+    detail: 'Correlation measures association only. Use "associated with" language for observational designs.',
+    key: 'corr' },
+  { tag: 'Paired binary', q: 'Responder status before/after in same patients', answer: 'McNemar\u2019s test',
+    wrong: 'Ordinary χ² on the 2×2 table',
+    detail: 'A standard χ² ignores the pairing. McNemar uses the discordant pairs.',
+    key: 'mcnemar' },
+  { tag: 'Many tests', q: '500 genes tested between conditions', answer: 'Per-test analysis + BH-FDR correction',
+    wrong: 'Declaring everything with raw p < 0.05 significant',
+    detail: 'With 500 tests, ~25 false positives are expected by chance at α=0.05. Apply Benjamini-Hochberg and report q-values.',
+    key: 'fdr' },
+  { tag: 'Counts', q: 'Mutation count vs exposure', answer: 'Poisson regression (NB if overdispersed)',
+    wrong: 'Log-transform then t-test without justification',
+    detail: 'Counts are non-negative integers; model them with Poisson/negative-binomial. Check mean-variance relationship.',
+    key: 'poisson' },
+  { tag: 'Binary outcome', q: 'Predict relapse from clinical factors', answer: 'Logistic regression',
+    wrong: 'Linear regression on a 0/1 outcome',
+    detail: 'Linear regression can predict outside [0,1] and violates homoscedasticity. Logistic regression models the odds.',
+    key: 'logistic' },
+  { tag: 'Ordinal', q: 'Severity grade (1-5) vs dose', answer: 'Ordinal logistic regression',
+    wrong: 'Treating grade as continuous and running a t-test/ANOVA blindly',
+    detail: 'Ordinal data have ordered categories but unknown spacing. Proportional-odds models respect the ordering.',
+    key: 'ordinal' },
+  { tag: 'Agreement', q: 'Two raters classify the same slides', answer: 'Cohen\u2019s κ (ICC for continuous)',
+    wrong: 'Pearson correlation as agreement',
+    detail: 'Pearson r is inflated by systematic bias; κ (or ICC / Bland-Altman) measures actual agreement.',
+    key: 'kappa' },
+  { tag: 'Rates', q: 'Infections per patient-year across groups', answer: 'Poisson rate methods (IRR)',
+    wrong: 't-test on crude rates',
+    detail: 'Exposure time differs per patient; rate methods use person-time as the offset.',
+    key: 'rate' },
+  { tag: 'Confounding', q: 'Group difference adjusted for age', answer: 'ANCOVA / regression with covariate',
+    wrong: 'Unadjusted comparison that ignores the confounder',
+    detail: 'Confounders must enter the model. Check homogeneity of regression slopes for ANCOVA.',
+    key: 'ancova' },
+];
+
+function renderExamples() {
+  const grid = document.getElementById('ex-grid');
+  grid.innerHTML = EXAMPLES.map((e, i) => `
+    <div class="ex-card" onclick="this.classList.toggle('open')">
+      <div class="tag">${i + 1}. ${e.tag}</div>
+      <h3>${e.q}</h3>
+      <div class="answer">✅ <span class="right">${e.answer}</span></div>
+      <div class="ex-detail">
+        <p class="wrong">✗ NOT: ${e.wrong}</p>
+        <p>${e.detail}</p>
+        ${TESTS[e.key] ? `<p><strong>Effect size:</strong> ${TESTS[e.key].es}</p>
+        <p><strong>Visualization:</strong> ${TESTS[e.key].viz}</p>
+        <p><strong>Methods:</strong> <em>${TESTS[e.key].methods}</em></p>
+        <p><strong>Code:</strong> <code>${TESTS[e.key].code}</code></p>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', renderExamples);
+</script>
+</body>
+</html>

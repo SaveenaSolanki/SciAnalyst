@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/badge/pypi-v0.2.0-blue?logo=pypi&logoColor=white&style=flat-square)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white&style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-69/69-green?logo=pytest&style=flat-square)]()
+[![Tests](https://img.shields.io/badge/tests-94/94-green?logo=pytest&style=flat-square)]()
 
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready
@@ -134,6 +134,63 @@ Time series                         → Slopegraph + Mixed-effects
 Benchmarking (models × datasets)   → Critical Difference + Friedman
 High-dimensional                    → Embedding Scatter + PCA/UMAP
 ```
+
+## 🧑‍🔬 StatTest — Statistical Inference Chooser
+
+**StatTest** (`scianalyst.stattest`) is a production-grade, deterministic statistical consulting engine built to the full StatTest specification: scientific question → experimental design → experimental unit → outcome type → dependence → predictors → distribution → model → diagnostics → effect size + CI → multiple testing → visualization → interpretation.
+
+**The design and estimand come first — never “is the data normal?”**
+
+### Mode A — Test Chooser (no data needed)
+
+```python
+import scianalyst as sa
+
+rec = sa.stattest.recommend(
+    question="Do the three treatments differ in response?",
+    outcome_variable="y", outcome_type="continuous",
+    predictor_variable="treatment", predictor_type="categorical",
+    number_of_groups=3, independent_or_paired="independent",
+    sample_size_total=60, sample_size_by_group={"A":20,"B":20,"C":20},
+    experimental_unit="animal")
+
+print(rec.primary_test)      # welch_anova
+print(rec.posthoc)           # games_howell
+print(rec.methods_sentence)  # manuscript-ready sentence
+print(rec.to_dict())         # machine-readable JSON (§39)
+print(sa.stattest.report(rec))  # full §32 markdown report
+```
+
+### Mode B — Data-aware analysis
+
+```python
+import pandas as pd
+
+res = sa.stattest.analyze(
+    df, question="Does y differ across the three groups?",
+    outcome="y", predictors=["group"], subject_identifier="subject",
+    outcome_type="continuous", predictor_type="categorical",
+    number_of_groups=3, independent_or_paired="independent",
+    experimental_unit="animal")
+
+res["execution"]            # fitted test, effect sizes, CIs, post-hoc, diagnostics
+res["report"]               # §32 manuscript-style report
+```
+
+### What it does
+
+- **20 inferential goals** (§4) classified from the research question (deterministic parser, LLM-overridable)
+- **Variable-type detector** (§5) — never from numeric storage alone
+- **Modular routing engines** (§38): one-sample, two-group, multi-group, association, regression-by-outcome, contingency, rate/incidence, survival, agreement, mixed models
+- **Modern defaults**: Welch t (no F-test gate, §18), normality assessed via residuals/diagnostics not Shapiro gates (§17), Fisher for sparse tables, McNemar for paired binary, FDR for many tests (§19)
+- **Guardrails** (§28): pseudoreplication, technical-vs-biological replicates, tiny n, unbalanced groups, confounding, causality language, dichotomization
+- **TestRegistry** (§40): 30+ methods with assumptions, effect sizes, alternatives, visualizations
+- **§41 adversarial tests**: 10 case tests ensuring the engine does NOT make the classic errors
+- **Code generation**: Python + R per analysis; methods-ready sentences; exact p-value reporting
+
+### Interactive web version
+
+Try the [StatTest wizard + 15 worked examples](https://saveenasolanki.github.io/SciAnalyst/stattest.html) — it teaches how to choose the right test with expandable worked examples (Welch default, paired ≠ independent, pseudoreplication, survival, Fisher vs χ², McNemar, FDR, Poisson, ordinal, kappa, rates, confounding).
 
 ## 📊 Statistics & Inference
 
