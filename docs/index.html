@@ -34,10 +34,10 @@
     <img src="https://img.shields.io/badge/version-0.3.0-blue?logo=python" alt="version">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
     <img src="https://img.shields.io/badge/python-3.10+-blue?logo=python" alt="python">
-    <img src="https://img.shields.io/badge/plots-11-success" alt="plots">
+    <img src="https://img.shields.io/badge/plots-62-success" alt="plots">
   </div>
   <h1>Scientific Visualization &<br>Analysis — One Import</h1>
-  <p>Create publication-quality figures with 11 plot types, automatic statistical recommendations, and adversarial guardrails against pseudoreplication. Built for Nature/Science/Cell.</p>
+  <p>Create publication-quality figures with 62 plot types (11 scientific + 51 Highcharts-style), automatic statistical recommendations, and adversarial guardrails against pseudoreplication. Built for Nature/Science/Cell.</p>
   <div class="code-block">
     <span class="comment"># One line → publication figure</span><br>
     <span class="keyword">import</span> scianalyst <span class="keyword">as</span> sa<br><br>
@@ -50,8 +50,8 @@
 <!-- Stats -->
 <div class="section">
   <div class="stats-grid">
-    <div class="stat-card"><div class="num">11</div><div class="label">Plot Types</div></div>
-    <div class="stat-card"><div class="num">11</div><div class="label">Gallery Figures</div></div>
+    <div class="stat-card"><div class="num">62</div><div class="label">Plot Types</div></div>
+    <div class="stat-card"><div class="num">62</div><div class="label">Gallery Figures</div></div>
     <div class="stat-card"><div class="num">15</div><div class="label">Common Errors Fixed</div></div>
     <div class="stat-card"><div class="num">10</div><div class="label">Bio Problems Solved</div></div>
     <div class="stat-card"><div class="num">19</div><div class="label">Example Scripts</div></div>
@@ -66,7 +66,7 @@
   <div class="features">
     <div class="feature-card">
       <div class="icon">🎨</div>
-      <h3>11 Publication Plots</h3>
+      <h3>62 Publication Plots</h3>
       <p>Raincloud, split heatmaps, state compass, critical difference, embedding scatter, UpSet, Sankey, molecular attribution — all A4-optimised, CVD-safe, SVG with editable fonts.</p>
     </div>
     <div class="feature-card">
@@ -168,7 +168,7 @@
 
 <!-- Gallery -->
 <div class="section section-alt" id="gallery">
-  <h2>Plot Gallery<span class="subtitle">11 publication-quality figure types</span></h2>
+  <h2>Plot Gallery<span class="subtitle">62 publication-quality figure types</span></h2>
   <p class="lead">Every plot generated at 600 DPI, A4-optimised, CVD-safe colour palette, ready for Nature/Science/Cell submission.</p>
   
   <div style="margin-bottom:20px;">
@@ -236,6 +236,61 @@ const plots = [
   {name:"Bubble Heatmap", img:"gallery/plot_bubble_heatmap.svg", cat:"correlation", code:"sa.bubble_heatmap(data, effect, p)", desc:"Effect size (colour) × significance (size) matrix."},
   {name:"Embedding+Marginals", img:"gallery/plot_embedding.svg", cat:"advanced", code:"sa.embedding_scatter(X, y, marginal='density')", desc:"UMAP with KDE marginal densities per group."},
 ];
+
+const hcPlots = [
+  {name:"hc_line", img:"gallery/hc_line.svg", cat:"distribution", code:"sa.hc_line(...)", desc:"Line chart — one or more series over x."},
+  {name:"hc_spline", img:"gallery/hc_spline.svg", cat:"distribution", code:"sa.hc_spline(...)", desc:"Spline — smooth cubic curve through points."},
+  {name:"hc_line_labels", img:"gallery/hc_line_labels.svg", cat:"distribution", code:"sa.hc_line_labels(...)", desc:"Line with data labels on every point."},
+  {name:"hc_line_log", img:"gallery/hc_line_log.svg", cat:"distribution", code:"sa.hc_line_log(...)", desc:"Line on logarithmic y-axis."},
+  {name:"hc_time_series", img:"gallery/hc_time_series.svg", cat:"distribution", code:"sa.hc_time_series(...)", desc:"Time series with formatted date axis."},
+  {name:"hc_area", img:"gallery/hc_area.svg", cat:"advanced", code:"sa.hc_area(...)", desc:"Area — line with filled region."},
+  {name:"hc_area_stacked", img:"gallery/hc_area_stacked.svg", cat:"advanced", code:"sa.hc_area_stacked(...)", desc:"Stacked area — cumulative series."},
+  {name:"hc_area_percentage", img:"gallery/hc_area_percentage.svg", cat:"advanced", code:"sa.hc_area_percentage(...)", desc:"100% stacked area — share of total."},
+  {name:"hc_area_negative", img:"gallery/hc_area_negative.svg", cat:"advanced", code:"sa.hc_area_negative(...)", desc:"Area with positive/negative split fill."},
+  {name:"hc_area_range", img:"gallery/hc_area_range.svg", cat:"advanced", code:"sa.hc_area_range(...)", desc:"Area range — low/high band (CI-style)."},
+  {name:"hc_streamgraph", img:"gallery/hc_streamgraph.svg", cat:"advanced", code:"sa.hc_streamgraph(...)", desc:"Streamgraph — centred river layout."},
+  {name:"hc_column", img:"gallery/hc_column.svg", cat:"comparison", code:"sa.hc_column(...)", desc:"Column chart (vertical bars)."},
+  {name:"hc_column_stacked", img:"gallery/hc_column_stacked.svg", cat:"comparison", code:"sa.hc_column_stacked(...)", desc:"Stacked column chart."},
+  {name:"hc_column_grouped", img:"gallery/hc_column_grouped.svg", cat:"comparison", code:"sa.hc_column_grouped(...)", desc:"Grouped column — two series per category."},
+  {name:"hc_column_negative", img:"gallery/hc_column_negative.svg", cat:"comparison", code:"sa.hc_column_negative(...)", desc:"Column with diverging +/- colours."},
+  {name:"hc_column_range", img:"gallery/hc_column_range.svg", cat:"comparison", code:"sa.hc_column_range(...)", desc:"Column range — floating bars."},
+  {name:"hc_waterfall", img:"gallery/hc_waterfall.svg", cat:"comparison", code:"sa.hc_waterfall(...)", desc:"Waterfall — incremental contributions to total."},
+  {name:"hc_pareto", img:"gallery/hc_pareto.svg", cat:"comparison", code:"sa.hc_pareto(...)", desc:"Pareto — bars + cumulative % line."},
+  {name:"hc_histogram", img:"gallery/hc_histogram.svg", cat:"distribution", code:"sa.hc_histogram(...)", desc:"Histogram of a distribution."},
+  {name:"hc_bar", img:"gallery/hc_bar.svg", cat:"comparison", code:"sa.hc_bar(...)", desc:"Horizontal bar chart."},
+  {name:"hc_bar_stacked", img:"gallery/hc_bar_stacked.svg", cat:"comparison", code:"sa.hc_bar_stacked(...)", desc:"Stacked horizontal bar chart."},
+  {name:"hc_pie", img:"gallery/hc_pie.svg", cat:"advanced", code:"sa.hc_pie(...)", desc:"Pie chart with percentages."},
+  {name:"hc_donut", img:"gallery/hc_donut.svg", cat:"advanced", code:"sa.hc_donut(...)", desc:"Donut chart with legend."},
+  {name:"hc_semi_donut", img:"gallery/hc_semi_donut.svg", cat:"advanced", code:"sa.hc_semi_donut(...)", desc:"Semi-circle donut (gauge style)."},
+  {name:"hc_pie_variable", img:"gallery/hc_pie_variable.svg", cat:"advanced", code:"sa.hc_pie_variable(...)", desc:"Variable-radius pie — radius ∝ value."},
+  {name:"hc_scatter", img:"gallery/hc_scatter.svg", cat:"correlation", code:"sa.hc_scatter(...)", desc:"Scatter plot, grouped colours."},
+  {name:"hc_scatter_jitter", img:"gallery/hc_scatter_jitter.svg", cat:"correlation", code:"sa.hc_scatter_jitter(...)", desc:"Scatter with jittered categorical x."},
+  {name:"hc_bubble", img:"gallery/hc_bubble.svg", cat:"correlation", code:"sa.hc_bubble(...)", desc:"Bubble chart — size encodes a third variable."},
+  {name:"hc_packed_bubble", img:"gallery/hc_packed_bubble.svg", cat:"advanced", code:"sa.hc_packed_bubble(...)", desc:"Packed bubble chart."},
+  {name:"hc_boxplot", img:"gallery/hc_boxplot.svg", cat:"distribution", code:"sa.hc_boxplot(...)", desc:"Box plot per group."},
+  {name:"hc_errorbar", img:"gallery/hc_errorbar.svg", cat:"distribution", code:"sa.hc_errorbar(...)", desc:"Point estimates with CI error bars."},
+  {name:"hc_heatmap", img:"gallery/hc_heatmap.svg", cat:"correlation", code:"sa.hc_heatmap(...)", desc:"Heatmap with colour bar + annotations."},
+  {name:"hc_treemap", img:"gallery/hc_treemap.svg", cat:"advanced", code:"sa.hc_treemap(...)", desc:"Treemap — nested rectangles by value."},
+  {name:"hc_sunburst", img:"gallery/hc_sunburst.svg", cat:"advanced", code:"sa.hc_sunburst(...)", desc:"Sunburst — hierarchical ring chart."},
+  {name:"hc_sankey", img:"gallery/hc_sankey.svg", cat:"advanced", code:"sa.hc_sankey(...)", desc:"Sankey — flows between nodes."},
+  {name:"hc_chord", img:"gallery/hc_chord.svg", cat:"advanced", code:"sa.hc_chord(...)", desc:"Chord diagram — relationships around a circle."},
+  {name:"hc_networkgraph", img:"gallery/hc_networkgraph.svg", cat:"advanced", code:"sa.hc_networkgraph(...)", desc:"Network graph — nodes on a circle."},
+  {name:"hc_arc_diagram", img:"gallery/hc_arc_diagram.svg", cat:"advanced", code:"sa.hc_arc_diagram(...)", desc:"Arc diagram — curved links on a line."},
+  {name:"hc_funnel", img:"gallery/hc_funnel.svg", cat:"advanced", code:"sa.hc_funnel(...)", desc:"Funnel — decreasing widths per stage."},
+  {name:"hc_pyramid", img:"gallery/hc_pyramid.svg", cat:"advanced", code:"sa.hc_pyramid(...)", desc:"Population-style mirrored pyramid."},
+  {name:"hc_radar", img:"gallery/hc_radar.svg", cat:"advanced", code:"sa.hc_radar(...)", desc:"Radar / spiderweb chart."},
+  {name:"hc_polar", img:"gallery/hc_polar.svg", cat:"advanced", code:"sa.hc_polar(...)", desc:"Polar column chart (radial bars)."},
+  {name:"hc_gauge", img:"gallery/hc_gauge.svg", cat:"advanced", code:"sa.hc_gauge(...)", desc:"Gauge with needle and thresholds."},
+  {name:"hc_solid_gauge", img:"gallery/hc_solid_gauge.svg", cat:"advanced", code:"sa.hc_solid_gauge(...)", desc:"Solid gauge — progress arc."},
+  {name:"hc_bell_curve", img:"gallery/hc_bell_curve.svg", cat:"distribution", code:"sa.hc_bell_curve(...)", desc:"Histogram with fitted normal curve."},
+  {name:"hc_xrange", img:"gallery/hc_xrange.svg", cat:"advanced", code:"sa.hc_xrange(...)", desc:"X-range — horizontal floating ranges (Gantt-style)."},
+  {name:"hc_timeline", img:"gallery/hc_timeline.svg", cat:"advanced", code:"sa.hc_timeline(...)", desc:"Timeline of dated events."},
+  {name:"hc_parallel_coordinates", img:"gallery/hc_parallel_coordinates.svg", cat:"correlation", code:"sa.hc_parallel_coordinates(...)", desc:"Parallel coordinates per observation."},
+  {name:"hc_vector", img:"gallery/hc_vector.svg", cat:"correlation", code:"sa.hc_vector(...)", desc:"Vector field plot."},
+  {name:"hc_wind_rose", img:"gallery/hc_wind_rose.svg", cat:"advanced", code:"sa.hc_wind_rose(...)", desc:"Wind rose — polar histogram."},
+  {name:"hc_bullet", img:"gallery/hc_bullet.svg", cat:"comparison", code:"sa.hc_bullet(...)", desc:"Bullet chart — target vs actual with ranges."},
+];
+plots.push(...hcPlots);
 
 // Recommendations data
 const recommendations = {

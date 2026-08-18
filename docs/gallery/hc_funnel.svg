@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="159.987402pt" height="159.987402pt" viewBox="0 0 159.987402 159.987402" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-08-18T14:03:30.539392</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 159.987402 
+L 159.987402 159.987402 
+L 159.987402 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 18.87874 54.529134 
+L 141.108661 54.529134 
+L 141.108661 6.146457 
+L 18.87874 6.146457 
+z
+" clip-path="url(#pc8f63a5ece)" style="fill: #e69f00; opacity: 0.85; stroke: #ffffff; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 55.547717 105.458268 
+L 104.439685 105.458268 
+L 104.439685 57.075591 
+L 55.547717 57.075591 
+z
+" clip-path="url(#pc8f63a5ece)" style="fill: #56b4e9; opacity: 0.85; stroke: #ffffff; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 72.659906 156.387402 
+L 87.327496 156.387402 
+L 87.327496 108.004724 
+L 72.659906 108.004724 
+z
+" clip-path="url(#pc8f63a5ece)" style="fill: #009e73; opacity: 0.85; stroke: #ffffff; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="79.993701" y="30.582223" transform="rotate(-0 79.993701 30.582223)">Visits (1000)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="79.993701" y="81.489873" transform="rotate(-0 79.993701 81.489873)">Signups (400)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 5.5px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #ffffff" x="79.993701" y="132.440491" transform="rotate(-0 79.993701 132.440491)">Purchases (120)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc8f63a5ece">
+   <rect x="3.6" y="3.6" width="152.787402" height="152.787402"/>
+  </clipPath>
+ </defs>
+</svg>

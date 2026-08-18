@@ -538,3 +538,46 @@ A dataclass returned by `recommend_plot()` containing:
 | `scianalyst errors` | Show common mistakes | `scianalyst errors` |
 | `scianalyst info` | System overview | `scianalyst info` |
 | `scianalyst version` | Show version | `scianalyst version` |
+
+## 🌐 Highcharts-style Chart Library (`hc_*`)
+
+51 matplotlib equivalents of the Highcharts demo families. All functions
+return the matplotlib Axes; use `sa.figure(...)` + `sa.save(...)` for
+publication output. Gallery: `docs/gallery/hc_*.svg`.
+
+**Line:** `hc_line(data, x, y, series=None)`, `hc_spline(...)`,
+`hc_line_labels(...)`, `hc_line_log(...)`, `hc_time_series(data, date_col, value_col, series=None)`
+
+**Area:** `hc_area(...)`, `hc_area_stacked(...)`, `hc_area_percentage(...)`,
+`hc_area_negative(...)`, `hc_area_range(x, low, high)`, `hc_streamgraph(...)`
+
+**Column:** `hc_column(...)`, `hc_column_stacked(...)`, `hc_column_grouped(data, x, group, y)`,
+`hc_column_negative(...)`, `hc_column_range(low, high, labels=None)`,
+`hc_waterfall(stages, values, total_label="Total")`, `hc_pareto(data, x, y)`,
+`hc_histogram(data, x=None, bins="fd")`
+
+**Bar:** `hc_bar(...)`, `hc_bar_stacked(...)`
+
+**Pie:** `hc_pie(labels, values)`, `hc_donut(labels, values, inner_ratio=0.62)`,
+`hc_semi_donut(labels, values)`, `hc_pie_variable(labels, values)`
+
+**Scatter/Bubble:** `hc_scatter(x, y, groups=None, labels=None)`,
+`hc_scatter_jitter(x, y, groups=None)`, `hc_bubble(x, y, size, groups=None)`,
+`hc_packed_bubble(values, labels=None)`
+
+**Box/Error:** `hc_boxplot(data, x, y)`, `hc_errorbar(x, mean, ci_low, ci_high)`
+
+**Heatmap/Tree:** `hc_heatmap(matrix, x_labels, y_labels)`, `hc_treemap(labels, values)`,
+`hc_sunburst(labels, values)`
+
+**Network/Flow:** `hc_sankey(sources, targets, values)`, `hc_chord(sources, targets, values)`,
+`hc_networkgraph(edges)`, `hc_arc_diagram(sources, targets, values)`
+
+**Funnel/Other:** `hc_funnel(stages, values)`, `hc_pyramid(stages, values)`,
+`hc_radar(categories, series)`, `hc_polar(categories, values)`,
+`hc_gauge(value, min_v, max_v)`, `hc_solid_gauge(value, min_v, max_v)`,
+`hc_bell_curve(data, x=None)`, `hc_xrange(start, end, labels=None)`,
+`hc_timeline(events, dates)`, `hc_parallel_coordinates(data, vars=None, group=None)`,
+`hc_vector(x, y, u, v)`, `hc_wind_rose(directions, speeds)`, `hc_bullet(actual, target, ranges)`
+
+Regenerate gallery previews: `python scripts/generate_hc_gallery.py` (51/51).

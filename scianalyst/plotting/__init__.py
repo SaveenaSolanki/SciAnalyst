@@ -21,3 +21,7 @@ from .plots import (
     state_compass, embedding_scatter, circular_heatmap, upset_plot,
     sankey_flow, molecular_attribution, mirrored_density, evidence_network,
 )
+
+# Highcharts-style chart library (49 chart types)
+from .highcharts import *  # noqa: F401,F403
+from .highcharts import __all__ as HC_ALL  # noqa: F401

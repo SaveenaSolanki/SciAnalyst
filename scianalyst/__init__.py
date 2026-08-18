@@ -24,6 +24,21 @@ from .plotting import (
     critical_difference, win_tie_loss, rank_heatmap, performance_landscape,
     state_compass, embedding_scatter, circular_heatmap, upset_plot,
     sankey_flow, molecular_attribution, mirrored_density, evidence_network,
+    # Highcharts-style chart library (49 types)
+    hc_line, hc_spline, hc_line_labels, hc_line_log, hc_time_series,
+    hc_area, hc_area_stacked, hc_area_percentage, hc_area_negative,
+    hc_area_range, hc_streamgraph,
+    hc_column, hc_column_stacked, hc_column_grouped, hc_column_negative,
+    hc_column_range, hc_waterfall, hc_pareto, hc_histogram,
+    hc_bar, hc_bar_stacked,
+    hc_pie, hc_donut, hc_semi_donut, hc_pie_variable,
+    hc_scatter, hc_scatter_jitter, hc_bubble, hc_packed_bubble,
+    hc_boxplot, hc_errorbar,
+    hc_heatmap, hc_treemap, hc_sunburst,
+    hc_sankey, hc_chord, hc_networkgraph, hc_arc_diagram,
+    hc_funnel, hc_pyramid, hc_radar, hc_polar, hc_gauge,
+    hc_solid_gauge, hc_bell_curve, hc_xrange, hc_timeline,
+    hc_parallel_coordinates, hc_vector, hc_wind_rose, hc_bullet,
 )
 
 from . import scistats  # noqa: E402  (decision trees + real-statistics examples)

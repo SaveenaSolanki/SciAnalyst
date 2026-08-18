@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/badge/pypi-v0.2.0-blue?logo=pypi&logoColor=white&style=flat-square)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white&style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-94/94-green?logo=pytest&style=flat-square)]()
+[![Tests](https://img.shields.io/badge/tests-107/107-green?logo=pytest&style=flat-square)]()
 
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready
@@ -191,6 +191,74 @@ res["report"]               # §32 manuscript-style report
 ### Interactive web version
 
 Try the [StatTest wizard + 15 worked examples](https://saveenasolanki.github.io/SciAnalyst/stattest.html) — it teaches how to choose the right test with expandable worked examples (Welch default, paired ≠ independent, pseudoreplication, survival, Fisher vs χ², McNemar, FDR, Poisson, ordinal, kappa, rates, confounding).
+
+## 🌐 Highcharts-style Chart Library (51 chart types)
+
+Every chart type from the [Highcharts demo gallery](https://www.highcharts.com/demo/highcharts) family list is available as a `sa.hc_*` matplotlib function — same chart, publication typography, CVD-safe colours, A4-optimised, SVG/PDF/TIFF export. Gallery previews are on the [docs site](https://saveenasolanki.github.io/SciAnalyst/).
+
+```python
+import scianalyst as sa
+
+sa.hc_sankey(["A", "A", "B"], ["X", "Y", "X"], [5, 3, 4])   # flows
+sa.hc_radar(["Speed", "Power"], {"S1": [3, 4], "S2": [4, 2]})  # spiderweb
+sa.save("chart.svg")
+```
+
+| Tag | Plot | Details |
+|-----|------|---------|
+| `sa.hc_line(...)` | Line | One or more series over x, markers + lines |
+| `sa.hc_spline(...)` | Spline | Smooth cubic curve through points |
+| `sa.hc_line_labels(...)` | Line + data labels | Value label above every point |
+| `sa.hc_line_log(...)` | Log line | Line chart on logarithmic y-axis |
+| `sa.hc_time_series(...)` | Time series | Date-formatted x-axis (month/year ticks) |
+| `sa.hc_area(...)` | Area | Line with filled region below |
+| `sa.hc_area_stacked(...)` | Stacked area | Cumulative series stacks |
+| `sa.hc_area_percentage(...)` | 100% stacked area | Series as share of total |
+| `sa.hc_area_negative(...)` | Area ± | Positive/negative split fill |
+| `sa.hc_area_range(...)` | Area range | Low/high band (CI-style) |
+| `sa.hc_streamgraph(...)` | Streamgraph | Centred river layout |
+| `sa.hc_column(...)` | Column | Vertical bars, multi-series |
+| `sa.hc_column_stacked(...)` | Stacked column | Cumulative bars |
+| `sa.hc_column_grouped(...)` | Grouped column | Two series per category |
+| `sa.hc_column_negative(...)` | Column ± | Diverging colours for +/− |
+| `sa.hc_column_range(...)` | Column range | Floating bars (min–max) |
+| `sa.hc_waterfall(...)` | Waterfall | Incremental contributions to a total |
+| `sa.hc_pareto(...)` | Pareto | Descending bars + cumulative % line |
+| `sa.hc_histogram(...)` | Histogram | Frequency/density histogram |
+| `sa.hc_bar(...)` | Horizontal bar | Bars along y |
+| `sa.hc_bar_stacked(...)` | Stacked bar | Cumulative horizontal bars |
+| `sa.hc_pie(...)` | Pie | Percent-annotated wedges |
+| `sa.hc_donut(...)` | Donut | Pie with hole + legend |
+| `sa.hc_semi_donut(...)` | Semi donut | Half-circle donut (gauge style) |
+| `sa.hc_pie_variable(...)` | Variable pie | Wedge radius ∝ value |
+| `sa.hc_scatter(...)` | Scatter | Points, grouped colours, labels |
+| `sa.hc_scatter_jitter(...)` | Jitter scatter | Categorical x with jitter |
+| `sa.hc_bubble(...)` | Bubble | Size encodes a third variable |
+| `sa.hc_packed_bubble(...)` | Packed bubble | Non-overlapping sized circles |
+| `sa.hc_boxplot(...)` | Box plot | One box per group |
+| `sa.hc_errorbar(...)` | Error bars | Estimate ± CI with caps |
+| `sa.hc_heatmap(...)` | Heatmap | Annotated matrix + colour bar |
+| `sa.hc_treemap(...)` | Treemap | Nested rectangles by value |
+| `sa.hc_sunburst(...)` | Sunburst | Hierarchical ring chart |
+| `sa.hc_sankey(...)` | Sankey | Flow ribbons between nodes |
+| `sa.hc_chord(...)` | Chord | Relationships around a circle |
+| `sa.hc_networkgraph(...)` | Network graph | Nodes on a circle with edges |
+| `sa.hc_arc_diagram(...)` | Arc diagram | Curved links on a line |
+| `sa.hc_funnel(...)` | Funnel | Stage widths proportional to value |
+| `sa.hc_pyramid(...)` | Pyramid | Mirrored population-style bars |
+| `sa.hc_radar(...)` | Radar | Spiderweb per series |
+| `sa.hc_polar(...)` | Polar column | Radial bars |
+| `sa.hc_gauge(...)` | Gauge | Dial with needle + thresholds |
+| `sa.hc_solid_gauge(...)` | Solid gauge | Semi-circle progress arc |
+| `sa.hc_bell_curve(...)` | Bell curve | Histogram + fitted normal |
+| `sa.hc_xrange(...)` | X-range | Floating ranges (Gantt-style) |
+| `sa.hc_timeline(...)` | Timeline | Dated events on a vertical axis |
+| `sa.hc_parallel_coordinates(...)` | Parallel coords | One line per observation |
+| `sa.hc_vector(...)` | Vector field | Arrows |
+| `sa.hc_wind_rose(...)` | Wind rose | Polar histogram of directions |
+| `sa.hc_bullet(...)` | Bullet | Target vs actual with quality ranges |
+
+> Note: chart *types* are generic and implemented from scratch in matplotlib; no Highcharts code or assets are copied (Highcharts is a proprietary product — license at highcharts.com).
 
 ## 📊 Statistics & Inference
 
