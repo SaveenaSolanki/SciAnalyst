@@ -131,3 +131,57 @@ def test_gallery_files_exist():
             p = os.path.join("docs", "gallery", f"{name}.{ext}")
             assert os.path.exists(p), p
             assert os.path.getsize(p) > 2000, p
+
+
+# ===========================================================================
+# Extended families (combinations, dynamic, 3D, networks, more types)
+# ===========================================================================
+
+def test_extended_library_exported():
+    extras = ["hc_combo_column_line", "hc_combo_multi_axes", "hc_combo_column_pie",
+              "hc_combo_pareto", "hc_dynamic_line", "hc_dynamic_gauge",
+              "hc_3d_scatter", "hc_3d_column", "hc_3d_line", "hc_3d_surface",
+              "hc_dependency_wheel", "hc_lollipop", "hc_venn", "hc_neural_network",
+              "hc_column_pyramid", "hc_organization", "hc_annotated_chart",
+              "hc_tilemap", "hc_variwide", "hc_windbarb"]
+    for f in extras:
+        assert callable(getattr(sa, f)), f
+
+
+def test_combination_charts():
+    _check("combo_column_line", lambda: sa.hc_combo_column_line(list("ABCD"), [10, 20, 15, 25], [5, 12, 9, 18]))
+    _check("combo_multi_axes", lambda: sa.hc_combo_multi_axes(np.arange(8), {"A": rng.normal(0, 1, 8), "B": rng.normal(50, 10, 8)}))
+    _check("combo_column_pie", lambda: sa.hc_combo_column_pie(list("ABCD"), [10, 20, 15, 25], ["X", "Y"], [3, 2]))
+    _check("combo_pareto", lambda: sa.hc_combo_pareto(list("ABCD"), [10, 20, 15, 25]))
+
+
+def test_dynamic_charts():
+    anim = sa.hc_dynamic_line([rng.normal(0, 1, 20) for _ in range(4)])
+    assert anim is not None
+    anim2 = sa.hc_dynamic_gauge([20, 40, 60, 80])
+    assert anim2 is not None
+
+
+def test_3d_charts():
+    _check("3d_scatter", lambda: sa.hc_3d_scatter(rng.normal(0, 1, 30), rng.normal(0, 1, 30),
+                                                  rng.normal(0, 1, 30), groups=np.repeat(["A", "B"], 15)))
+    _check("3d_column", lambda: sa.hc_3d_column(list("ABCD"), [10, 20, 15, 25]))
+    _check("3d_line", lambda: sa.hc_3d_line(np.arange(20), rng.normal(0, 1, 20), rng.normal(0, 1, 20)))
+    X, Y = np.meshgrid(np.linspace(-2, 2, 20), np.linspace(-2, 2, 20))
+    _check("3d_surface", lambda: sa.hc_3d_surface(X, Y, np.sin(np.sqrt(X ** 2 + Y ** 2))))
+
+
+def test_extended_network_and_more():
+    _check("dependency_wheel", lambda: sa.hc_dependency_wheel(["A", "A", "B", "B"], ["B", "C", "C", "A"], [5, 3, 4, 2]))
+    _check("lollipop", lambda: sa.hc_lollipop(np.arange(8), rng.normal(0, 1, 8)))
+    _check("venn2", lambda: sa.hc_venn({"A": 10, "B": 12, "AB": 3}, labels=["A", "B"]))
+    _check("venn3", lambda: sa.hc_venn({"A": 8, "B": 6, "C": 7, "AB": 2, "AC": 1, "BC": 2, "ABC": 1}))
+    _check("neural_network", lambda: sa.hc_neural_network([3, 4, 2]))
+    _check("column_pyramid", lambda: sa.hc_column_pyramid(list("ABCD"), [10, 20, 15, 25]))
+    _check("organization", lambda: sa.hc_organization([("CEO", "CTO"), ("CEO", "CFO"), ("CTO", "Dev1")]))
+    _check("annotated_chart", lambda: sa.hc_annotated_chart(
+        pd.DataFrame({"x": range(10), "y": rng.normal(0, 1, 10)}), x="x", y="y",
+        annotations=[{"x": 4, "text": "Peak"}]))
+    _check("tilemap", lambda: sa.hc_tilemap(rng.normal(0, 1, (4, 6)), shape="hex"))
+    _check("variwide", lambda: sa.hc_variwide(list("ABCD"), [10, 20, 15, 25], [1, 2, 3, 4]))
+    _check("windbarb", lambda: sa.hc_windbarb(np.arange(5), np.zeros(5), [0, 45, 90, 180, 270], [5, 10, 15, 20, 25]))

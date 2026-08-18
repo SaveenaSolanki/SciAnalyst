@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/badge/pypi-v0.2.0-blue?logo=pypi&logoColor=white&style=flat-square)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white&style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-107/107-green?logo=pytest&style=flat-square)]()
+[![Tests](https://img.shields.io/badge/tests-112/112-green?logo=pytest&style=flat-square)]()
 
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready
@@ -257,8 +257,29 @@ sa.save("chart.svg")
 | `sa.hc_vector(...)` | Vector field | Arrows |
 | `sa.hc_wind_rose(...)` | Wind rose | Polar histogram of directions |
 | `sa.hc_bullet(...)` | Bullet | Target vs actual with quality ranges |
+| `sa.hc_combo_column_line(...)` | Combination | Columns + overlaid trend line |
+| `sa.hc_combo_multi_axes(...)` | Combination | Series on independent left/right y-axes |
+| `sa.hc_combo_column_pie(...)` | Combination | Column chart with embedded donut inset |
+| `sa.hc_combo_pareto(...)` | Combination | Pareto — bars + cumulative % line |
+| `sa.hc_dynamic_line(...)` | Dynamic | Animated live-updating line (FuncAnimation / GIF) |
+| `sa.hc_dynamic_gauge(...)` | Dynamic | Animated gauge needle (FuncAnimation / GIF) |
+| `sa.hc_3d_scatter(...)` | 3D | 3D scatter by group |
+| `sa.hc_3d_column(...)` | 3D | 3D column chart |
+| `sa.hc_3d_line(...)` | 3D | 3D line chart |
+| `sa.hc_3d_surface(...)` | 3D | 3D surface plot |
+| `sa.hc_dependency_wheel(...)` | Dependency wheel | Directed circular flow between nodes |
+| `sa.hc_lollipop(...)` | Lollipop | Stems with value circles |
+| `sa.hc_venn(...)` | Venn | 2-way or 3-way Venn from set sizes |
+| `sa.hc_neural_network(...)` | Neural network | Layered nodes + connections (model drawing) |
+| `sa.hc_column_pyramid(...)` | Column pyramid | Tapered pyramid columns |
+| `sa.hc_organization(...)` | Organization | Manager → employee tree with boxes |
+| `sa.hc_annotated_chart(...)` | Drawing | Chart with callout arrows/annotations |
+| `sa.hc_tilemap(...)` | Tilemap | Hexagon tiles coloured by value |
+| `sa.hc_variwide(...)` | Variwide | Columns with width ∝ second variable |
+| `sa.hc_windbarb(...)` | Windbarb | Meteorological wind barbs |
 
 > Note: chart *types* are generic and implemented from scratch in matplotlib; no Highcharts code or assets are copied (Highcharts is a proprietary product — license at highcharts.com).
+> Animated previews: `docs/gallery/hc_dynamic_line.gif` and `hc_dynamic_gauge.gif`.
 
 ## 📊 Statistics & Inference
 

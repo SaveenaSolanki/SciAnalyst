@@ -39,6 +39,15 @@ from .plotting import (
     hc_funnel, hc_pyramid, hc_radar, hc_polar, hc_gauge,
     hc_solid_gauge, hc_bell_curve, hc_xrange, hc_timeline,
     hc_parallel_coordinates, hc_vector, hc_wind_rose, hc_bullet,
+    # Highcharts-style extended families (21 types: combinations, dynamic,
+    # 3D, dependency wheel, lollipop, venn, neural network, column pyramid,
+    # org chart, annotations, tilemap, variwide, windbarb)
+    hc_combo_column_line, hc_combo_multi_axes, hc_combo_column_pie, hc_combo_pareto,
+    hc_dynamic_line, hc_dynamic_gauge,
+    hc_3d_scatter, hc_3d_column, hc_3d_line, hc_3d_surface,
+    hc_dependency_wheel, hc_lollipop, hc_venn, hc_neural_network,
+    hc_column_pyramid, hc_organization, hc_annotated_chart,
+    hc_tilemap, hc_variwide, hc_windbarb,
 )
 
 from . import scistats  # noqa: E402  (decision trees + real-statistics examples)

@@ -581,3 +581,25 @@ publication output. Gallery: `docs/gallery/hc_*.svg`.
 `hc_vector(x, y, u, v)`, `hc_wind_rose(directions, speeds)`, `hc_bullet(actual, target, ranges)`
 
 Regenerate gallery previews: `python scripts/generate_hc_gallery.py` (51/51).
+
+### Extended families (combinations, dynamic, 3D, networks, more)
+
+**Combinations:** `hc_combo_column_line(categories, column_values, line_values)`,
+`hc_combo_multi_axes(x, series_dict)`, `hc_combo_column_pie(categories, column_values, pie_labels, pie_values)`,
+`hc_combo_pareto(categories, values)`
+
+**Dynamic (return matplotlib.animation.FuncAnimation):**
+`hc_dynamic_line(frames, interval_ms=300)`, `hc_dynamic_gauge(frames, min_v, max_v)`
+— save with `anim.save("live.gif", writer="pillow")`; previews in `docs/gallery/*.gif`.
+
+**3D (mpl_toolkits.mplot3d):** `hc_3d_scatter(x, y, z, groups=None)`,
+`hc_3d_column(categories, values)`, `hc_3d_line(x, y, z)`, `hc_3d_surface(X, Y, Z)`
+
+**Networks & more:** `hc_dependency_wheel(sources, targets, values)`,
+`hc_lollipop(x, y)`, `hc_venn(sets, labels=None)` (2-way `{A,B,AB}` or 3-way
+`{A,B,C,AB,AC,BC,ABC}`), `hc_neural_network(layers, connections=None)`,
+`hc_column_pyramid(categories, values)`, `hc_organization(pairs)`,
+`hc_annotated_chart(data, x, y, annotations)`, `hc_tilemap(matrix, labels, shape="hex")`,
+`hc_variwide(categories, values, widths)`, `hc_windbarb(x, y, direction, speed)`
+
+Regenerate gallery previews: `python scripts/generate_hc_gallery.py` (72/72).

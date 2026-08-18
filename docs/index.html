@@ -34,10 +34,10 @@
     <img src="https://img.shields.io/badge/version-0.3.0-blue?logo=python" alt="version">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
     <img src="https://img.shields.io/badge/python-3.10+-blue?logo=python" alt="python">
-    <img src="https://img.shields.io/badge/plots-62-success" alt="plots">
+    <img src="https://img.shields.io/badge/plots-83-success" alt="plots">
   </div>
   <h1>Scientific Visualization &<br>Analysis — One Import</h1>
-  <p>Create publication-quality figures with 62 plot types (11 scientific + 51 Highcharts-style), automatic statistical recommendations, and adversarial guardrails against pseudoreplication. Built for Nature/Science/Cell.</p>
+  <p>Create publication-quality figures with 83 plot types (11 scientific + 72 Highcharts-style), automatic statistical recommendations, and adversarial guardrails against pseudoreplication. Built for Nature/Science/Cell.</p>
   <div class="code-block">
     <span class="comment"># One line → publication figure</span><br>
     <span class="keyword">import</span> scianalyst <span class="keyword">as</span> sa<br><br>
@@ -50,8 +50,8 @@
 <!-- Stats -->
 <div class="section">
   <div class="stats-grid">
-    <div class="stat-card"><div class="num">62</div><div class="label">Plot Types</div></div>
-    <div class="stat-card"><div class="num">62</div><div class="label">Gallery Figures</div></div>
+    <div class="stat-card"><div class="num">83</div><div class="label">Plot Types</div></div>
+    <div class="stat-card"><div class="num">83</div><div class="label">Gallery Figures</div></div>
     <div class="stat-card"><div class="num">15</div><div class="label">Common Errors Fixed</div></div>
     <div class="stat-card"><div class="num">10</div><div class="label">Bio Problems Solved</div></div>
     <div class="stat-card"><div class="num">19</div><div class="label">Example Scripts</div></div>
@@ -66,7 +66,7 @@
   <div class="features">
     <div class="feature-card">
       <div class="icon">🎨</div>
-      <h3>62 Publication Plots</h3>
+      <h3>83 Publication Plots</h3>
       <p>Raincloud, split heatmaps, state compass, critical difference, embedding scatter, UpSet, Sankey, molecular attribution — all A4-optimised, CVD-safe, SVG with editable fonts.</p>
     </div>
     <div class="feature-card">
@@ -168,7 +168,7 @@
 
 <!-- Gallery -->
 <div class="section section-alt" id="gallery">
-  <h2>Plot Gallery<span class="subtitle">62 publication-quality figure types</span></h2>
+  <h2>Plot Gallery<span class="subtitle">83 publication-quality figure types</span></h2>
   <p class="lead">Every plot generated at 600 DPI, A4-optimised, CVD-safe colour palette, ready for Nature/Science/Cell submission.</p>
   
   <div style="margin-bottom:20px;">
@@ -292,6 +292,32 @@ const hcPlots = [
 ];
 plots.push(...hcPlots);
 
+
+const hcExtraPlots = [
+  {name:"hc_combo_column_line", img:"gallery/hc_combo_column_line.svg", cat:"comparison", code:"sa.hc_combo_column_line(...)", desc:"Combination: columns + overlaid trend line."},
+  {name:"hc_combo_multi_axes", img:"gallery/hc_combo_multi_axes.svg", cat:"advanced", code:"sa.hc_combo_multi_axes(...)", desc:"Combination: multiple series on independent y-axes."},
+  {name:"hc_combo_column_pie", img:"gallery/hc_combo_column_pie.svg", cat:"comparison", code:"sa.hc_combo_column_pie(...)", desc:"Combination: column chart with embedded donut inset."},
+  {name:"hc_combo_pareto", img:"gallery/hc_combo_pareto.svg", cat:"comparison", code:"sa.hc_combo_pareto(...)", desc:"Combination: Pareto — bars + cumulative % line."},
+  {name:"hc_dynamic_line", img:"gallery/hc_dynamic_line.svg", cat:"advanced", code:"sa.hc_dynamic_line(...)", desc:"Dynamic line — animated live-updating series (GIF)."},
+  {name:"hc_dynamic_gauge", img:"gallery/hc_dynamic_gauge.svg", cat:"advanced", code:"sa.hc_dynamic_gauge(...)", desc:"Dynamic gauge — animated needle (GIF)."},
+  {name:"hc_3d_scatter", img:"gallery/hc_3d_scatter.svg", cat:"advanced", code:"sa.hc_3d_scatter(...)", desc:"3D scatter plot by group."},
+  {name:"hc_3d_column", img:"gallery/hc_3d_column.svg", cat:"comparison", code:"sa.hc_3d_column(...)", desc:"3D column chart."},
+  {name:"hc_3d_line", img:"gallery/hc_3d_line.svg", cat:"advanced", code:"sa.hc_3d_line(...)", desc:"3D line chart."},
+  {name:"hc_3d_surface", img:"gallery/hc_3d_surface.svg", cat:"advanced", code:"sa.hc_3d_surface(...)", desc:"3D surface plot."},
+  {name:"hc_dependency_wheel", img:"gallery/hc_dependency_wheel.svg", cat:"advanced", code:"sa.hc_dependency_wheel(...)", desc:"Dependency wheel — directed circular flow."},
+  {name:"hc_lollipop", img:"gallery/hc_lollipop.svg", cat:"comparison", code:"sa.hc_lollipop(...)", desc:"Lollipop — stems with value circles."},
+  {name:"hc_venn", img:"gallery/hc_venn.svg", cat:"advanced", code:"sa.hc_venn(...)", desc:"Venn diagram (2-way) from set sizes."},
+  {name:"hc_neural_network", img:"gallery/hc_neural_network.svg", cat:"advanced", code:"sa.hc_neural_network(...)", desc:"Neural network drawing — layered nodes and connections."},
+  {name:"hc_column_pyramid", img:"gallery/hc_column_pyramid.svg", cat:"comparison", code:"sa.hc_column_pyramid(...)", desc:"Column pyramid — tapered pyramid columns."},
+  {name:"hc_organization", img:"gallery/hc_organization.svg", cat:"advanced", code:"sa.hc_organization(...)", desc:"Organization chart — manager → employee tree."},
+  {name:"hc_annotated_chart", img:"gallery/hc_annotated_chart.svg", cat:"advanced", code:"sa.hc_annotated_chart(...)", desc:"Drawing/annotations — chart with callout arrows."},
+  {name:"hc_tilemap", img:"gallery/hc_tilemap.svg", cat:"advanced", code:"sa.hc_tilemap(...)", desc:"Tilemap — hexagon tiles coloured by value."},
+  {name:"hc_variwide", img:"gallery/hc_variwide.svg", cat:"comparison", code:"sa.hc_variwide(...)", desc:"Variwide — columns with width ∝ second variable."},
+  {name:"hc_windbarb", img:"gallery/hc_windbarb.svg", cat:"advanced", code:"sa.hc_windbarb(...)", desc:"Windbarb — meteorological wind barbs."},
+];
+plots.push(...hcExtraPlots);
+
+  {name:"hc_venn3", img:"gallery/hc_venn3.svg", cat:"advanced", code:"sa.hc_venn({...3-way sets...})", desc:"Venn diagram (3-way) from set sizes."},
 // Recommendations data
 const recommendations = {
   "2groups": {title: "Raincloud or Box+Violin+Beeswarm", desc: "Mann-Whitney U test (non-normal) or Welch's t-test (normal). Cohen's d effect size with 95% CI. Show ALL individual points — Nature forbids bars for n<10.", code: "sa.raincloud(data, x='group', y='value')"},

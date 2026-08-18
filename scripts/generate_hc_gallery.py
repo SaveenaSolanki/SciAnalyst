@@ -109,7 +109,70 @@ def main():
         except Exception as e:
             fail += 1
             print(f"FAIL {name}: {type(e).__name__}: {e}")
-    print(f"\nGenerated {ok}/{len(CASES)} gallery images ({fail} failed) -> {os.path.abspath(OUT)}")
+
+    # ---------------- extended families (21) --------------------------------
+    xx = np.arange(10)
+    mesh = np.meshgrid(np.linspace(-2, 2, 30), np.linspace(-2, 2, 30))
+    Z3 = np.sin(np.sqrt(mesh[0] ** 2 + mesh[1] ** 2))
+    frames_line = [rng.normal(0, 1, 20) + i for i in range(6)]
+    EXTRA = [
+        ("hc_combo_column_line", lambda: sa.hc_combo_column_line(list("ABCD"), [10, 20, 15, 25], [5, 12, 9, 18])),
+        ("hc_combo_multi_axes", lambda: sa.hc_combo_multi_axes(xx, {"Temp": rng.normal(20, 3, 10), "Rain": rng.normal(60, 20, 10)})),
+        ("hc_combo_column_pie", lambda: sa.hc_combo_column_pie(list("ABCD"), [10, 20, 15, 25], ["Win", "Lose"], [3, 2])),
+        ("hc_combo_pareto", lambda: sa.hc_combo_pareto(list("ABCD"), [10, 20, 15, 25])),
+        ("hc_3d_scatter", lambda: sa.hc_3d_scatter(rng.normal(0, 1, 40), rng.normal(0, 1, 40), rng.normal(0, 1, 40),
+                                                    groups=np.repeat(["G1", "G2"], 20))),
+        ("hc_3d_column", lambda: sa.hc_3d_column(list("ABCD"), [10, 20, 15, 25])),
+        ("hc_3d_line", lambda: sa.hc_3d_line(np.arange(25), rng.normal(0, 1, 25), rng.normal(0, 1, 25))),
+        ("hc_3d_surface", lambda: sa.hc_3d_surface(mesh[0], mesh[1], Z3)),
+        ("hc_dependency_wheel", lambda: sa.hc_dependency_wheel(["A", "A", "B", "B"], ["B", "C", "C", "A"], [5, 3, 4, 2])),
+        ("hc_lollipop", lambda: sa.hc_lollipop(np.arange(10), rng.normal(0, 1, 10))),
+        ("hc_venn", lambda: sa.hc_venn({"A": 10, "B": 12, "AB": 3}, labels=["Set A", "Set B"])),
+        ("hc_venn3", lambda: sa.hc_venn({"A": 8, "B": 6, "C": 7, "AB": 2, "AC": 1, "BC": 2, "ABC": 1}, labels=["A", "B", "C"])),
+        ("hc_neural_network", lambda: sa.hc_neural_network([3, 4, 2])),
+        ("hc_column_pyramid", lambda: sa.hc_column_pyramid(list("ABCD"), [10, 20, 15, 25])),
+        ("hc_organization", lambda: sa.hc_organization([("CEO", "CTO"), ("CEO", "CFO"), ("CTO", "Dev1"), ("CTO", "Dev2")])),
+        ("hc_annotated_chart", lambda: sa.hc_annotated_chart(
+            pd.DataFrame({"x": xx, "y": rng.normal(0, 1, 10)}), x="x", y="y",
+            annotations=[{"x": 4, "text": "Peak response"}, {"x": 8, "text": "Trough"}])),
+        ("hc_tilemap", lambda: sa.hc_tilemap(rng.normal(0, 1, (4, 6)), shape="hex")),
+        ("hc_variwide", lambda: sa.hc_variwide(list("ABCD"), [10, 20, 15, 25], [1, 2, 3, 4])),
+        ("hc_windbarb", lambda: sa.hc_windbarb(np.arange(6), np.zeros(6), [0, 45, 90, 135, 180, 270], [5, 10, 15, 20, 25, 30])),
+    ]
+    for name, fn in EXTRA:
+        plt.close("all")
+        try:
+            sa.figure(width_mm=89, height_mm=70, journal="nature")
+            fn()
+            sa.save(f"{OUT}/{name}.png", dpi=150)
+            sa.save(f"{OUT}/{name}.svg")
+            ok += 1
+            print(f"OK   {name}")
+        except Exception as e:
+            fail += 1
+            print(f"FAIL {name}: {type(e).__name__}: {e}")
+
+    # ---------------- dynamic: static frame + animated GIF -----------------
+    for name, anim_fn in [
+        ("hc_dynamic_line", lambda: sa.hc_dynamic_line(frames_line, interval_ms=300)),
+        ("hc_dynamic_gauge", lambda: sa.hc_dynamic_gauge([20, 40, 60, 80, 100], interval_ms=300)),
+    ]:
+        plt.close("all")
+        try:
+            sa.figure(width_mm=89, height_mm=70, journal="nature")
+            anim = anim_fn()
+            fig = anim._fig
+            fig.canvas.draw()
+            fig.savefig(f"{OUT}/{name}.png", dpi=150)
+            fig.savefig(f"{OUT}/{name}.svg")
+            anim.save(f"{OUT}/{name}.gif", writer="pillow", fps=4, dpi=120)
+            ok += 1
+            print(f"OK   {name} (static + GIF)")
+        except Exception as e:
+            fail += 1
+            print(f"FAIL {name}: {type(e).__name__}: {e}")
+
+    print(f"\nGenerated {ok}/{len(CASES) + len(EXTRA) + 2} gallery images ({fail} failed) -> {os.path.abspath(OUT)}")
 
 
 if __name__ == "__main__":
