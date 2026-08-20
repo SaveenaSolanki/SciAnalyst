@@ -192,7 +192,7 @@ res["report"]               # §32 manuscript-style report
 
 Try the [StatTest wizard + 15 worked examples](https://saveenasolanki.github.io/SciAnalyst/stattest.html) — it teaches how to choose the right test with expandable worked examples (Welch default, paired ≠ independent, pseudoreplication, survival, Fisher vs χ², McNemar, FDR, Poisson, ordinal, kappa, rates, confounding).
 
-## 🌐 Highcharts-style Chart Library (51 chart types)
+## 🌐 SciAnalyst Chart Library (51 chart types)
 
 Every chart type from the [Highcharts demo gallery](https://www.highcharts.com/demo/highcharts) family list is available as a `sa.hc_*` matplotlib function — same chart, publication typography, CVD-safe colours, A4-optimised, SVG/PDF/TIFF export. Gallery previews are on the [docs site](https://saveenasolanki.github.io/SciAnalyst/).
 
