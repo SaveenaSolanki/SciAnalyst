@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/main.css">
 <style>
-  :root { --accent:#0e7490; --accent2:#7c3aed; }
+  :root { --accent: #6d28d9; --accent-2: #0ea5e9; }
   .wiz-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:16px 0; }
   .wiz-field { background:var(--bg-alt); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
   .wiz-field label { display:block; font-size:0.85em; font-weight:600; margin-bottom:6px; color:var(--text-light); }
@@ -136,6 +136,16 @@
       <input id="w-multi" type="number" min="1" placeholder="e.g., 1 (or 500 for genomics)">
     </div>
   </div>
+  <div class="demo-row" style="margin-top:14px;">
+    <span style="font-size:0.85em;color:var(--text-light);align-self:center;">Try a scenario (pre-fills the wizard):</span>
+    <button class="demo-btn" onclick="demoFill('twogroups')">🧬 Two groups</button>
+    <button class="demo-btn" onclick="demoFill('threegroups')">🧫 Three groups</button>
+    <button class="demo-btn" onclick="demoFill('paired')">🔁 Paired before/after</button>
+    <button class="demo-btn" onclick="demoFill('survival')">⏱️ Survival</button>
+    <button class="demo-btn" onclick="demoFill('correlation')">📈 Correlation</button>
+    <button class="demo-btn" onclick="demoFill('counts')">🧮 Counts</button>
+    <button class="demo-btn" onclick="demoFill('categorical')">🔤 Categorical</button>
+  </div>
   <button class="big-btn" onclick="runWizard()">🧮 Get recommendation</button>
 
   <div id="wiz-result"></div>
@@ -228,12 +238,12 @@ function route() {
   else if (goal === 'categorical') key = 'chi2';
   else if (groups === '1') key = 'onesample_t';
   else if (groups === '2') {
-    if (outcome === 'binary') key = pairing === 'paired' ? 'mcnemar' : 'fisher';
+    if (outcome === 'binary' || outcome === 'nominal') key = pairing === 'paired' ? 'mcnemar' : 'fisher';
     else if (pairing === 'paired') key = 'paired_t';
     else key = 'welch_t';
   } else if (groups === '3') {
     if (pairing === 'repeated') key = 'mixed';
-    else key = outcome === 'binary' ? 'chi2' : (outcome === 'count' ? 'poisson' : 'welch_anova');
+    else key = (outcome === 'binary' || outcome === 'nominal') ? 'chi2' : (outcome === 'count' ? 'poisson' : 'welch_anova');
   } else if (groups === '0') {
     if (multi > 10) key = 'fdr';
     else if (outcome === 'continuous' || outcome === '') key = 'corr';
@@ -243,6 +253,22 @@ function route() {
   if (!key) return { error: 'Missing essential design information — please complete the outcome type, group count and pairing questions.', conf: 'LOW' };
   conf = (key && (outcome && groups && pairing || key === 'survival' || key === 'fdr' || key === 'corr' || key === 'kappa')) ? 'HIGH' : 'MODERATE';
   return { key, warnings, conf, goal };
+}
+
+/* ================= demo scenario prefills ================= */
+function demoFill(name) {
+  const set = (id, v) => document.getElementById(id).value = v;
+  const demos = {
+    twogroups: () => { set('w-q', 'Do the two treatments differ?'); set('w-outcome', 'continuous'); set('w-groups', '2'); set('w-pairing', 'independent'); set('w-nbio', '20'); set('w-meas', '40'); set('w-cov', 'no'); set('w-multi', '1'); },
+    threegroups: () => { set('w-q', 'Do the three genotypes differ in growth?'); set('w-outcome', 'continuous'); set('w-groups', '3'); set('w-pairing', 'independent'); set('w-nbio', '18'); set('w-meas', '54'); set('w-cov', 'no'); set('w-multi', '1'); },
+    paired: () => { set('w-q', 'Does the treatment change the outcome in the same patients?'); set('w-outcome', 'continuous'); set('w-groups', '2'); set('w-pairing', 'paired'); set('w-nbio', '25'); set('w-meas', '50'); set('w-cov', 'no'); set('w-multi', '1'); },
+    survival: () => { set('w-q', 'Does drug improve overall survival?'); set('w-outcome', 'time_to_event'); set('w-groups', '2'); set('w-pairing', 'independent'); set('w-nbio', '120'); set('w-meas', '240'); set('w-cov', 'no'); set('w-multi', '1'); },
+    correlation: () => { set('w-q', 'Is height associated with weight?'); set('w-outcome', 'continuous'); set('w-groups', '0'); set('w-pairing', 'independent'); set('w-nbio', '80'); set('w-meas', '80'); set('w-cov', 'no'); set('w-multi', '1'); },
+    counts: () => { set('w-q', 'What predicts mutation count?'); set('w-outcome', 'count'); set('w-groups', '0'); set('w-pairing', 'independent'); set('w-nbio', '60'); set('w-meas', '60'); set('w-cov', 'no'); set('w-multi', '1'); },
+    categorical: () => { set('w-q', 'Does the response depend on the treatment?'); set('w-outcome', 'nominal'); set('w-groups', '3'); set('w-pairing', 'independent'); set('w-nbio', '120'); set('w-meas', '120'); set('w-cov', 'no'); set('w-multi', '1'); },
+  };
+  demos[name]();
+  runWizard();
 }
 
 function runWizard() {

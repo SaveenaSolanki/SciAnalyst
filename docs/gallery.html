@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SciAnalyst — Demo Gallery &amp; CSV Analyst</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo"><span>📊</span> SciAnalyst <span style="font-size:0.6em;background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:4px;margin-left:6px;">gallery</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#gallery" class="active">Demo Gallery</a>
+    <a href="#analyst">CSV Analyst</a>
+    <a href="chooser.html">Chart Chooser</a>
+    <a href="stattest.html">StatTest</a>
+    <a href="https://github.com/SaveenaSolanki/SciAnalyst" class="github-btn">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </nav>
+</div>
+
+<div class="hero" style="padding:52px 32px 40px;">
+  <div class="badges">
+    <img src="https://img.shields.io/badge/plots-96-purple" alt="plots">
+    <img src="https://img.shields.io/badge/categories-14-purple" alt="categories">
+    <img src="https://img.shields.io/badge/CSV%20Analyst-live-blue" alt="csv">
+  </div>
+  <h1 style="font-size:2.4em;">Demo Gallery &amp; CSV Analyst</h1>
+  <p>96 publication-ready chart demos — organised like the Highcharts gallery — plus a
+  drag-and-drop CSV analyst that detects your columns, computes statistics, recommends the
+  right chart and the right statistical test, and renders the chart instantly in your browser.</p>
+</div>
+
+<div class="analyst-tabs">
+  <button id="tab-gallery" class="active" onclick="showTab('gallery')">🖼️ Plot Gallery (96)</button>
+  <button id="tab-analyst" onclick="showTab('analyst')">🧪 CSV Analyst</button>
+</div>
+
+<!-- ================= PLOT GALLERY ================= -->
+<div class="gallery-layout" id="tab-gallery-panel">
+  <div class="g-sidebar" id="g-sidebar"></div>
+  <div class="g-main">
+    <input class="g-search" id="g-search" type="text" placeholder="🔍 Search 96 charts… (e.g. 'sankey', '3d', 'survival')" oninput="renderGrid()">
+    <div class="g-grid" id="g-grid"></div>
+  </div>
+</div>
+
+<!-- ================= CSV ANALYST ================= -->
+<div class="gallery-layout" id="tab-analyst-panel" style="display:none;">
+  <div class="g-main">
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+      <div class="big">📁 Drop your CSV here, or click to browse</div>
+      <div style="color:var(--text-light);font-size:0.9em;margin-top:8px;">
+        SciAnalyst inspects every column, computes statistics, recommends the chart + statistical test, and renders it live (100% in your browser — nothing is uploaded).
+      </div>
+      <input type="file" id="file-input" accept=".csv,text/csv" style="display:none" onchange="handleFile(this.files[0])">
+    </div>
+    <div class="demo-row">
+      <span style="font-size:0.85em;color:var(--text-light);align-self:center;">Try a demo dataset:</span>
+      <button class="demo-btn" onclick="loadDemo('twogroups')">🧬 Two groups</button>
+      <button class="demo-btn" onclick="loadDemo('threegroups')">🧫 Three groups</button>
+      <button class="demo-btn" onclick="loadDemo('paired')">🔁 Paired before/after</button>
+      <button class="demo-btn" onclick="loadDemo('correlation')">📈 Correlation</button>
+      <button class="demo-btn" onclick="loadDemo('survival')">⏱️ Survival</button>
+      <button class="demo-btn" onclick="loadDemo('counts')">🧮 Counts</button>
+      <button class="demo-btn" onclick="loadDemo('categorical')">🔤 Categorical</button>
+    </div>
+    <div id="analyst-result"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="social">
+    <a href="https://github.com/SaveenaSolanki/SciAnalyst">GitHub</a>
+    <a href="chooser.html">Chart Chooser</a>
+    <a href="stattest.html">StatTest</a>
+    <a href="index.html">Home</a>
+  </div>
+  <p>MIT License · SciAnalyst · 96 chart demos generated with matplotlib at 600 DPI · CSV analysis runs locally in your browser</p>
+</div>
+
+<!-- detail drawer -->
+<div class="g-drawer" id="drawer" onclick="if(event.target===this) closeDrawer()">
+  <div class="panel">
+    <button class="close" onclick="closeDrawer()">✕</button>
+    <div id="drawer-content"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@sgratzl/chartjs-chart-boxplot@4.1.0/dist/index.umd.min.js"></script>
+<script src="js/gallery.js"></script>
+<script>
+/* ================= tabs ================= */
+function showTab(name) {
+  document.getElementById('tab-gallery').classList.toggle('active', name === 'gallery');
+  document.getElementById('tab-analyst').classList.toggle('active', name === 'analyst');
+  document.getElementById('tab-gallery-panel').style.display = name === 'gallery' ? 'flex' : 'none';
+  document.getElementById('tab-analyst-panel').style.display = name === 'analyst' ? 'block' : 'none';
+}
+
+/* ================= gallery ================= */
+let activeCat = 'All';
+const CATS = ['All', ...Array.from(new Set(GALLERY_PLOTS.map(p => p.fam)))];
+const PALETTE = ['#6d28d9', '#0ea5e9', '#059669', '#f59e0b', '#dc2626', '#7c3aed', '#0891b2', '#d97706'];
+
+function renderSidebar() {
+  const sb = document.getElementById('g-sidebar');
+  sb.innerHTML = CATS.map(c => {
+    const n = c === 'All' ? GALLERY_PLOTS.length : GALLERY_PLOTS.filter(p => p.fam === c).length;
+    return `<button class="g-cat ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';renderSidebar();renderGrid();">
+      ${c}<span class="count">${n}</span></button>`;
+  }).join('');
+}
+
+function renderGrid() {
+  const q = (document.getElementById('g-search').value || '').toLowerCase();
+  const grid = document.getElementById('g-grid');
+  const plots = GALLERY_PLOTS.filter(p =>
+    (activeCat === 'All' || p.fam === activeCat) &&
+    (!q || p.name.toLowerCase().includes(q) || p.fam.toLowerCase().includes(q) || p.tag.includes(q)));
+  if (!plots.length) { grid.innerHTML = '<p style="color:var(--text-light);">No charts match your search.</p>'; return; }
+  grid.innerHTML = plots.map(p => `
+    <div class="g-card" onclick="openDrawer('${p.tag}')">
+      <div class="thumb"><img src="${p.img}" alt="${p.name}" loading="lazy"
+        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22150%22><rect width=%22300%22 height=%22150%22 fill=%22%23f1f5f9%22/><text x=%22150%22 y=%2280%22 text-anchor=%22middle%22 fill=%22%2364748b%22>${p.name}</text></svg>'"></div>
+      <div class="meta"><div class="fam">${p.fam}</div><div class="name">${p.name}</div></div>
+    </div>`).join('');
+}
+
+function openDrawer(tag) {
+  const p = GALLERY_PLOTS.find(x => x.tag === tag);
+  if (!p) return;
+  document.getElementById('drawer-content').innerHTML = `
+    <h2 style="margin:0 32px 2px 0;">${p.name}</h2>
+    <div><span class="badge">${p.fam}</span>
+         <span class="badge">Code: <code>${p.tag}</code></span></div>
+    <p style="margin:12px 0;">${p.desc}</p>
+    <p style="margin:6px 0;"><strong>Statistical pairing:</strong> ${p.stat}</p>
+    <img class="preview" src="${p.img}" alt="${p.name}">
+    ${p.gif ? `<p style="margin:6px 0;"><strong>Animated preview:</strong><br><img class="preview" src="${p.gif}" alt="animated"></p>` : ''}
+    <strong>Example code</strong>
+    <div class="code-box">${p.code}</div>
+    <div style="margin-top:12px;">
+      <a class="dl-btn" href="${p.img}" download>⬇ Download preview</a>
+      <a class="dl-btn" style="background:var(--accent-2);" href="chooser.html">🧭 How to choose this chart</a>
+    </div>`;
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawer() { document.getElementById('drawer').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+renderSidebar(); renderGrid();
+
+/* ================= CSV ANALYST ================= */
+const dz = document.getElementById('dropzone');
+['dragover', 'dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+dz.addEventListener('drop', e => { if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+function parseCSV(text) {
+  const rows = []; let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) { if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; } else field += c; }
+    else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(field); field = ''; if (row.some(x => x !== '')) rows.push(row); row = []; }
+    else field += c;
+  }
+  if (field !== '' || row.length) { row.push(field); if (row.some(x => x !== '')) rows.push(row); }
+  if (!rows.length) return null;
+  const header = rows[0].map(h => h.trim());
+  const data = rows.slice(1).map(r => { const o = {}; header.forEach((h, i) => o[h] = r[i] !== undefined ? r[i].trim() : ''); return o; });
+  return { header, data };
+}
+
+function colType(col, values) {
+  const n = values.filter(v => v !== '').length;
+  if (n === 0) return { t: 'empty' };
+  const num = values.filter(v => v !== '' && isFinite(parseFloat(v))).length;
+  if (num / Math.max(n, 1) >= 0.85) {
+    const uniq = new Set(values.filter(v => v !== '').map(v => parseFloat(v)));
+    return uniq.size === 2 && [...uniq].every(v => v === 0 || v === 1) ? { t: 'binary' } : { t: 'numeric' };
+  }
+  const uniq = new Set(values.filter(v => v !== ''));
+  if (uniq.size === 2) return { t: 'binary' };
+  if (/id|code|barcode|accession|subject|sample|patient|mouse|animal/i.test(col)) return { t: 'id' };
+  if (/date|time|day|week|month|year/i.test(col) && values.some(v => !isNaN(Date.parse(v)))) return { t: 'date' };
+  return uniq.size <= 20 ? { t: 'categorical' } : { t: 'text' };
+}
+
+function stats(values) {
+  const nums = values.map(parseFloat).filter(v => isFinite(v));
+  if (!nums.length) return null;
+  nums.sort((a, b) => a - b);
+  const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+  const sd = Math.sqrt(nums.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(nums.length - 1, 1));
+  const med = nums.length % 2 ? nums[(nums.length - 1) / 2] : (nums[nums.length / 2 - 1] + nums[nums.length / 2]) / 2;
+  return { n: nums.length, mean, sd, median: med, min: nums[0], max: nums[nums.length - 1], missing: values.length - nums.length };
+}
+
+function analyze(df) {
+  const cols = df.header.map(h => ({ name: h, type: colType(h, df.data.map(r => r[h])).t }));
+  const numeric = cols.filter(c => c.type === 'numeric');
+  const categorical = cols.filter(c => c.type === 'categorical' || c.type === 'binary');
+  const ids = cols.filter(c => c.type === 'id');
+
+  // ---- design-aware detection (mirrors StatTest) -------------------------
+  // survival: time + event columns
+  const timeCols = numeric.filter(c => /surv|time|month|day|week|year|follow|os|pfs/i.test(c.name));
+  const eventCols = cols.filter(c => /event|status|death|censor|relapse|recur|progress/i.test(c.name) &&
+                                     (c.type === 'numeric' || c.type === 'binary'));
+  if (timeCols.length && eventCols.length) {
+    const t = timeCols[0].name, e = eventCols[0].name;
+    let g = null;
+    if (categorical.length) {
+      const cand = categorical.filter(c => !/event|status|death|censor|relapse|recur|progress/i.test(c.name));
+      g = cand.length ? cand[0].name : categorical[0].name;
+    }
+    const rec = { test: 'Survival analysis — Kaplan-Meier + log-rank, then Cox PH', es: 'Hazard ratio (95% CI)',
+      why: 'Censored time-to-event data must never be analyzed with t-tests; survival methods use the time + event indicator.',
+      alt: 'Stratified Cox · restricted mean survival time',
+      posthoc: 'Check Schoenfeld residuals for proportional hazards',
+      sentence: 'Survival distributions were compared using the log-rank test; hazard ratios were estimated with Cox proportional-hazards regression (95% CI).',
+      code: 'from lifelines import CoxPHFitter; CoxPHFitter().fit(df, duration_col=\u0027t\u0027, event_col=\u0027e\u0027)' };
+    return { cols, numeric, categorical, ids, rec, chartSpec: { type: 'survival', t, e, g } };
+  }
+
+  // paired / repeated: id column + 2-level time/condition column
+  if (ids.length && categorical.length) {
+    const g = categorical[0].name;
+    const levels = [...new Set(df.data.map(r => r[g]).filter(v => v !== ''))];
+    if (levels.length === 2 && numeric.length && /time|visit|before|after|pre|post|day|week/i.test(g)) {
+      const y = numeric[0].name;
+      return { cols, numeric, categorical, ids,
+        rec: { test: 'Paired t-test (within-subject design detected)', es: "Cohen's dz + mean paired difference (95% CI)",
+          why: 'The same subjects (' + ids[0].name + ') appear at both ' + levels.join(' and ') + ' — measurements are not independent; analyze within-subject differences.',
+          alt: 'Wilcoxon signed-rank (non-normal differences)',
+          sentence: 'Paired observations were compared with a two-sided paired t-test on within-pair differences; the mean paired difference and its 95% confidence interval are reported.',
+          code: 'scipy.stats.ttest_rel(before, after)' },
+        chartSpec: { type: 'paired', y, g, id: ids[0].name } };
+    }
+  }
+
+  // count outcome + exposure → Poisson / negative-binomial
+  const countCols = cols.filter(c => /count|mutations|events|reads|incidence|number|freq/i.test(c.name) && (c.type === 'numeric'));
+  if (countCols.length && numeric.length >= 2) {
+    const y = countCols[0].name;
+    const x = numeric.find(c => c.name !== y);
+    return { cols, numeric, categorical, ids,
+      rec: { test: 'Poisson regression (count outcome detected)', es: 'Rate ratios (95% CI)',
+        why: '\'' + y + '\' is a count — model it with Poisson regression; check overdispersion (mean ≈ variance) and switch to negative-binomial if violated.',
+        alt: 'Negative-binomial regression · zero-inflated models',
+        sentence: 'Count outcomes were modeled with Poisson regression; rate ratios with 95% CIs are reported, with overdispersion checked.',
+        code: "sm.GLM(y, X, family=sm.families.Poisson(), offset=np.log(exposure)).fit()" },
+      chartSpec: { type: 'scatter', x: x.name, y } };
+  }
+
+  // ---- generic recommendation ---------------------------------------------
+  let rec = null, chartSpec = null;
+  const nNum = numeric.length, nCat = categorical.length;
+  if (nNum >= 1 && nCat >= 1) {
+    const y = numeric[0].name, g = categorical[0].name;
+    const groups = [...new Set(df.data.map(r => r[g]).filter(v => v !== ''))];
+    if (groups.length === 2) {
+      rec = { test: 'Welch two-sample t-test', es: "Hedges' g + 95% CI",
+        why: 'Two independent groups — Welch is the default; it does not require an equal-variance (F/Levene) gate.',
+        alt: 'Mann-Whitney U (when mean comparison is unsuitable)',
+        sentence: 'Between-group differences were assessed using two-sided Welch\u2019s t-tests; effect sizes are reported as Hedges\u2019 g with 95% confidence intervals.',
+        code: 'scipy.stats.ttest_ind(g1, g2, equal_var=False)' };
+      chartSpec = { type: 'box', y, g };
+    } else if (groups.length > 2) {
+      rec = { test: 'Welch ANOVA (omnibus)', es: 'η² / ω²',
+        why: '3+ independent groups — omnibus test first; never multiple uncorrected pairwise t-tests.',
+        alt: 'Kruskal-Wallis + Dunn',
+        posthoc: 'Games-Howell with Benjamini-Hochberg correction',
+        sentence: 'Group differences were assessed with Welch ANOVA followed, where significant, by Games-Howell multiple-comparison tests with Benjamini-Hochberg correction.',
+        code: 'pg.welch_anova(...) → pg.pairwise_gameshowell(...)' };
+      chartSpec = { type: 'box', y, g };
+    } else {
+      rec = { test: 'One-sample t-test vs reference', es: "Cohen's dz",
+        why: 'A single numeric outcome column with no grouping detected.',
+        alt: 'Wilcoxon signed-rank',
+        sentence: 'The variable was summarised with mean ± SD; a one-sample t-test against a reference value is recommended.',
+        code: 'scipy.stats.ttest_1samp(x, popmean=mu0)' };
+      chartSpec = { type: 'hist', y };
+    }
+  } else if (nNum >= 2) {
+    const x = numeric[0].name, y = numeric[1].name;
+    rec = { test: 'Pearson correlation', es: 'r with 95% CI',
+      why: 'Two continuous variables — correlation measures association, not causation.',
+      alt: 'Spearman ρ (non-normal / monotonic)',
+      sentence: 'The linear association between variables was quantified with Pearson\u2019s correlation r and its 95% confidence interval.',
+      code: 'scipy.stats.pearsonr(x, y)' };
+    chartSpec = { type: 'scatter', x, y };
+  } else if (nNum === 1) {
+    rec = { test: 'Distribution summary', es: 'mean ± SD / median ± IQR',
+      why: 'Single numeric column — summarise and plot the distribution.',
+      alt: '—',
+      sentence: 'The variable was summarised using mean ± standard deviation (or median ± IQR for skewed data).',
+      code: 'sa.summary_stats(x)' };
+    chartSpec = { type: 'hist', y: numeric[0].name };
+  } else if (nCat >= 2) {
+    rec = { test: 'χ² test of independence', es: "Cramér's V",
+      why: 'Two categorical columns form a contingency table.',
+      alt: "Fisher's exact (sparse tables)",
+      sentence: 'Categorical association was assessed with a χ² test of independence; Cramér\u2019s V is reported as the effect size.',
+      code: 'scipy.stats.chi2_contingency(table)' };
+    chartSpec = { type: 'bar', a: categorical[0].name, b: categorical[1].name };
+  } else {
+    rec = { test: 'Describe the data', es: '—', why: 'Not enough structure detected for an inferential recommendation.', alt: '—',
+      sentence: 'The dataset was summarised descriptively.', code: 'df.describe()' };
+    chartSpec = null;
+  }
+  return { cols, numeric, categorical, ids, rec, chartSpec };
+}
+
+function renderChart(spec, df) {
+  const canvas = document.getElementById('chart-canvas');
+  if (window._chart) window._chart.destroy();
+  if (!spec) return;
+  const labels = df.data.map(r => r[spec.g || spec.x] !== undefined ? r[spec.g || spec.x] : '');
+  if (spec.type === 'survival') {
+    // Kaplan-Meier-style step curves per group
+    const groups = spec.g ? [...new Set(df.data.map(r => r[spec.g]).filter(v => v !== ''))] : ['all'];
+    const datasets = groups.map((g, i) => {
+      const rows = spec.g ? df.data.filter(r => r[spec.g] === g) : df.data;
+      const pairs = rows.map(r => [parseFloat(r[spec.t]), parseFloat(r[spec.e])])
+                           .filter(p => isFinite(p[0]) && isFinite(p[1])).sort((a, b) => a[0] - b[0]);
+      const surv = []; let atRisk = pairs.length, prev = 1.0;
+      for (let j = 0; j < pairs.length;) {
+        const t = pairs[j][0];
+        let d = 0, c = 0;
+        while (j < pairs.length && pairs[j][0] === t) { if (pairs[j][1] === 1) d++; else c++; j++; }
+        prev = prev * (1 - d / Math.max(atRisk - c / 2, 1));
+        surv.push({ x: t, y: prev });
+        atRisk -= d + c;
+      }
+      return { label: String(g), data: surv, borderColor: PALETTE[i % PALETTE.length], backgroundColor: PALETTE[i % PALETTE.length] + '22', stepped: 'before', fill: true, tension: 0 };
+    });
+    window._chart = new Chart(canvas, { type: 'line', data: { datasets }, options: { scales: { y: { title: { display: true, text: 'Survival probability' }, min: 0, max: 1 }, x: { title: { display: true, text: spec.t } } } } });
+  } else if (spec.type === 'paired') {
+    const levels = [...new Set(df.data.map(r => r[spec.g]).filter(v => v !== ''))];
+    const l0 = levels[0], l1 = levels[1];
+    const rows0 = df.data.filter(r => r[spec.g] === l0), rows1 = df.data.filter(r => r[spec.g] === l1);
+    const m0 = rows0.reduce((a, r) => a + parseFloat(r[spec.y]), 0) / rows0.length;
+    const m1 = rows1.reduce((a, r) => a + parseFloat(r[spec.y]), 0) / rows1.length;
+    const s0 = Math.sqrt(rows0.reduce((a, r) => a + (parseFloat(r[spec.y]) - m0) ** 2, 0) / Math.max(rows0.length - 1, 1));
+    const s1 = Math.sqrt(rows1.reduce((a, r) => a + (parseFloat(r[spec.y]) - m1) ** 2, 0) / Math.max(rows1.length - 1, 1));
+    window._chart = new Chart(canvas, { type: 'bar', data: {
+      labels: [String(l0), String(l1)],
+      datasets: [{ label: 'mean ± SD', data: [m0, m1], backgroundColor: [PALETTE[0] + '88', PALETTE[1] + '88'] }] },
+      options: { plugins: { tooltip: { callbacks: { label: c => `${c.parsed.y.toFixed(2)} (mean)` } } } } });
+  } else if (spec.type === 'box') {
+    const groups = [...new Set(labels.filter(v => v !== ''))];
+    const dataSets = groups.map((g, i) => ({
+      label: String(g), data: df.data.filter(r => r[spec.g] === g).map(r => parseFloat(r[spec.y])).filter(isFinite),
+      backgroundColor: PALETTE[i % PALETTE.length], borderColor: PALETTE[i % PALETTE.length], borderWidth: 1.2,
+    }));
+    window._chart = new Chart(canvas, { type: 'boxplot', data: { labels: [spec.y], datasets: dataSets } });
+  } else if (spec.type === 'scatter') {
+    const pts = df.data.map(r => ({ x: parseFloat(r[spec.x]), y: parseFloat(r[spec.y]) })).filter(p => isFinite(p.x) && isFinite(p.y));
+    window._chart = new Chart(canvas, { type: 'scatter', data: { datasets: [{ label: spec.x + ' vs ' + spec.y, data: pts, backgroundColor: PALETTE[0], pointRadius: 4 }] } });
+  } else if (spec.type === 'hist') {
+    const vals = df.data.map(r => parseFloat(r[spec.y])).filter(isFinite);
+    const bins = 12, min = Math.min(...vals), max = Math.max(...vals), w = (max - min) / bins;
+    const counts = Array(bins).fill(0);
+    vals.forEach(v => { const i = Math.min(bins - 1, Math.floor((v - min) / w)); counts[i]++; });
+    window._chart = new Chart(canvas, { type: 'bar', data: { labels: Array.from({ length: bins }, (_, i) => (min + i * w).toFixed(1)), datasets: [{ label: spec.y, data: counts, backgroundColor: PALETTE[0] }] } });
+  } else if (spec.type === 'bar') {
+    const counts = {};
+    df.data.forEach(r => { const k = r[spec.a] + '|' + r[spec.b]; counts[k] = (counts[k] || 0) + 1; });
+    const cats = [...new Set(df.data.map(r => r[spec.a]))];
+    const sub = [...new Set(df.data.map(r => r[spec.b]))];
+    const datasets = sub.map((s, i) => ({ label: String(s), data: cats.map(c => counts[c + '|' + s] || 0), backgroundColor: PALETTE[i % PALETTE.length] }));
+    window._chart = new Chart(canvas, { type: 'bar', data: { labels: cats.map(String), datasets } });
+  }
+}
+
+function renderAnalysis(df, fileName) {
+  const a = analyze(df);
+  const rows = a.cols.map(c => {
+    const vals = df.data.map(r => r[c.name]).filter(v => v !== '');
+    const s = stats(vals);
+    const badge = { numeric: 'type-numeric', binary: 'type-binary', categorical: 'type-categorical', id: 'type-id', date: 'type-date' }[c.type] || 'type-id';
+    const typeLabel = { numeric: 'NUMERIC', binary: 'BINARY', categorical: 'CATEGORICAL', id: 'IDENTIFIER', date: 'DATE', text: 'TEXT', empty: 'EMPTY' }[c.type];
+    return `<tr><td><strong>${c.name}</strong></td>
+      <td><span class="type-badge ${badge}">${typeLabel}</span></td>
+      <td>${s ? `n=${s.n} · mean=${s.mean.toFixed(2)} · med=${s.median.toFixed(2)} · SD=${s.sd.toFixed(2)}<br>range [${s.min.toFixed(2)}, ${s.max.toFixed(2)}]${s.missing ? ` <span class="missing-warn">· ${s.missing} missing</span>` : ''}` : `${new Set(vals).size} unique values`}</td></tr>`;
+  }).join('');
+  const r = a.rec;
+  document.getElementById('analyst-result').innerHTML = `
+    <div class="rec-box" style="border:2px solid var(--accent);">
+      <h4>📄 ${fileName || 'uploaded.csv'} — ${df.data.length} rows × ${df.header.length} columns</h4>
+      <table class="col-table"><thead><tr><th>Column</th><th>Detected type</th><th>Statistics</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="rec-strip">
+      <div class="rec-box">
+        <h4>✅ Recommended statistical test</h4>
+        <div style="font-size:1.05em;font-weight:700;color:var(--accent);">${r.test}</div>
+        <p style="font-size:0.88em;margin-top:8px;">${r.why}</p>
+        <p style="margin-top:8px;"><span class="stat-chip">Effect size: ${r.es}</span>
+        ${r.posthoc ? `<span class="stat-chip">Post-hoc: ${r.posthoc}</span>` : ''}</p>
+        <p style="margin-top:6px;"><strong>Robust alternative:</strong> ${r.alt}</p>
+        <p style="margin-top:8px;font-size:0.88em;"><em>${r.sentence}</em></p>
+      </div>
+      <div class="rec-box">
+        <h4>🖼️ Recommended visualization</h4>
+        <div class="chart-stage"><canvas id="chart-canvas" height="280"></canvas></div>
+        <p style="margin-top:8px;font-size:0.85em;"><strong>Python:</strong> <code>${r.code}</code></p>
+        <p style="font-size:0.82em;color:var(--text-light);margin-top:6px;">
+          For publication-quality output: <code>pip install scianalyst</code>, then
+          <code>sa.${specName(a.chartSpec)}</code> — 600 DPI, CVD-safe, SVG/PDF/TIFF.</p>
+      </div>
+    </div>`;
+  renderChart(a.chartSpec, df);
+}
+
+function specName(spec) {
+  if (!spec) return 'distribution_histogram(data, x=...)';
+  return { box: 'box_violin_beeswarm(data, x=group, y=value)', scatter: 'scatter_regression(data, x, y)', hist: 'distribution_histogram(data, x=value)', bar: 'distribution_histogram(data, x=a, hue=b)' }[spec.type];
+}
+
+function handleFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const df = parseCSV(e.target.result);
+    if (!df || df.data.length === 0) { document.getElementById('analyst-result').innerHTML = '<p style="color:var(--danger);">Could not parse the CSV — check the format.</p>'; return; }
+    renderAnalysis(df, file.name);
+    showTab('analyst');
+  };
+  reader.readAsText(file);
+}
+
+/* ---- demo datasets ---- */
+function rng(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
+const DEMOS = {
+  twogroups: () => { const r = rng(1); const rows = [['group', 'value']]; for (let i = 0; i < 40; i++) { const g = i < 20 ? 'drug' : 'placebo'; rows.push([g, (10 + (g === 'drug' ? 2.5 : 0) + (r() * 2 - 1) * 1.8).toFixed(3)]); } return rows; },
+  threegroups: () => { const r = rng(2); const rows = [['genotype', 'growth_mm']]; ['WT', 'KO', 'OE'].forEach((g, gi) => { for (let i = 0; i < 18; i++) rows.push([g, (12 + gi * 4 + (r() * 2 - 1) * 3).toFixed(3)]); }); return rows; },
+  paired: () => { const r = rng(3); const rows = [['patient', 'time', 'score']]; for (let i = 0; i < 25; i++) { const base = 5 + r() * 4; rows.push(['P' + (i + 1), 'before', base.toFixed(2)]); rows.push(['P' + (i + 1), 'after', (base + 2 + (r() * 2 - 1)).toFixed(2)]); } return rows; },
+  correlation: () => { const r = rng(4); const rows = [['height_cm', 'weight_kg']]; for (let i = 0; i < 80; i++) { const h = 155 + r() * 30; rows.push([h.toFixed(1), (0.85 * (h - 150) + 55 + (r() * 2 - 1) * 4).toFixed(1)]); } return rows; },
+  survival: () => { const r = rng(5); const rows = [['patient', 'months', 'event', 'treatment']]; for (let i = 0; i < 120; i++) { const trt = i < 60 ? 'drug' : 'placebo'; const hazard = trt === 'drug' ? 0.03 : 0.07; const t = -Math.log(1 - r()) / hazard; const censor = t > 60; rows.push(['P' + (i + 1), Math.min(t, 60).toFixed(1), censor ? 0 : 1, trt]); } return rows; },
+  counts: () => { const r = rng(6); const rows = [['sample', 'exposure_days', 'mutation_count']]; for (let i = 0; i < 60; i++) { rows.push(['S' + (i + 1), (30 + Math.floor(r() * 60)).toString(), String(Math.floor(r() * 8))]); } return rows; },
+  categorical: () => { const r = rng(7); const rows = [['treatment', 'response']]; ['A', 'B', 'C'].forEach((tr, ti) => { for (let i = 0; i < 40; i++) rows.push([tr, r() < 0.3 + ti * 0.2 ? 'yes' : 'no']); }); return rows; },
+};
+function loadDemo(name) {
+  const rows = DEMOS[name]();
+  renderAnalysis(parseCSV(rows.map(r => r.join(',')).join('\n')), 'demo_' + name + '.csv');
+}
+</script>
+</body>
+</html>
