@@ -51,6 +51,14 @@ from .plotting import (
     # MATLAB-class line & anchor charts (11)
     sc_loglog, sc_semilogx, sc_semilogy, sc_fplot, sc_fplot3,
     sc_stairs, sc_stackplot, sc_spy, sc_ribbon, sc_plotyy, sc_stem,
+    # MATLAB correlation/clustering/contour/surface/directional/distribution (25)
+    sc_corr_circle, sc_dendrogram,
+    sc_contour, sc_contourf, sc_contour3, sc_surf, sc_surfl,
+    sc_mesh, sc_meshc, sc_meshz, sc_fcontour, sc_pcolor,
+    sc_quiver3, sc_compass, sc_feather, sc_polarscatter,
+    sc_polarhistogram, sc_fpolarplot,
+    sc_histogram2, sc_binscatter, sc_swarmchart, sc_stem3,
+    sc_fill, sc_comet, sc_comet3,
     # Plotting-library signature charts (17)
     slib_relplot, slib_pairplot, slib_boxplot, slib_heatmap, slib_countplot,
     slib_kdeplot, mlib_scatter, mlib_histogram, mlib_errorbar, mlib_multiline,

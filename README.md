@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/badge/pypi-v0.2.0-blue?logo=pypi&logoColor=white&style=flat-square)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white&style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-115/115-green?logo=pytest&style=flat-square)]()
+[![Tests](https://img.shields.io/badge/tests-116/116-green?logo=pytest&style=flat-square)]()
 
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready

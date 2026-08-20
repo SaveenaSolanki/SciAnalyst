@@ -233,3 +233,42 @@ def test_classic_datasets():
     iris = sa.load_dataset("iris")
     assert iris.shape == (150, 5)
     assert list(sa.load_dataset("tips").columns) == ["total_bill", "tip", "sex", "smoker", "day", "time", "size"]
+
+
+# ===========================================================================
+# MATLAB correlation/clustering/contour/surface/directional charts
+# ===========================================================================
+
+def test_matlabs_extended_charts():
+    rng2 = np.random.default_rng(2)
+    load = rng2.normal(0, 1, (6, 3))
+    _check("corr_circle", lambda: sa.sc_corr_circle(load, [f"V{i}" for i in range(6)]))
+    _check("dendrogram", lambda: sa.sc_dendrogram(rng2.normal(0, 1, (12, 5)), labels=[f"s{i}" for i in range(12)]))
+    xs = np.linspace(-2, 2, 25); X, Y = np.meshgrid(xs, xs); Z = np.sin(np.sqrt(X ** 2 + Y ** 2))
+    for name, fn in [
+        ("contour", lambda: sa.sc_contour(X, Y, Z)),
+        ("contourf", lambda: sa.sc_contourf(X, Y, Z)),
+        ("contour3", lambda: sa.sc_contour3(X, Y, Z)),
+        ("surf", lambda: sa.sc_surf(X, Y, Z)),
+        ("surfl", lambda: sa.sc_surfl(X, Y, Z)),
+        ("mesh", lambda: sa.sc_mesh(X, Y, Z)),
+        ("meshc", lambda: sa.sc_meshc(X, Y, Z)),
+        ("meshz", lambda: sa.sc_meshz(X, Y, Z)),
+        ("fcontour", lambda: sa.sc_fcontour(lambda X, Y: np.sin(X) + np.cos(Y), -3, 3, -3, 3)),
+        ("pcolor", lambda: sa.sc_pcolor(X, Y, Z)),
+        ("quiver3", lambda: sa.sc_quiver3(np.zeros(4), np.zeros(4), np.zeros(4),
+                                          [1, -1, 0, -0.5], [0.5, 0.5, -0.5, 0.5], [1, 1, 1, 1])),
+        ("compass", lambda: sa.sc_compass([1, 2, -1], [1, -1, 2])),
+        ("feather", lambda: sa.sc_feather(rng2.normal(0, 1, 10), rng2.normal(0, 1, 10))),
+        ("polarscatter", lambda: sa.sc_polarscatter(rng2.uniform(0, 6.28, 50), rng2.uniform(0, 5, 50))),
+        ("polarhistogram", lambda: sa.sc_polarhistogram(rng2.uniform(0, 6.28, 200))),
+        ("fpolarplot", lambda: sa.sc_fpolarplot(lambda t: 1 + 0.5 * np.cos(3 * t))),
+        ("histogram2", lambda: sa.sc_histogram2(rng2.normal(0, 1, 500), rng2.normal(0, 1, 500))),
+        ("binscatter", lambda: sa.sc_binscatter(rng2.normal(0, 1, 500), rng2.normal(0, 1, 500))),
+        ("swarmchart", lambda: sa.sc_swarmchart(np.repeat(["A", "B", "C"], 20), np.random.default_rng(0).normal(0, 1, 60))),
+        ("stem3", lambda: sa.sc_stem3(np.arange(10), rng2.normal(0, 1, 10), rng2.normal(0, 1, 10))),
+        ("fill", lambda: sa.sc_fill([0, 1, 1, 0], [0, 0, 1, 1])),
+        ("comet", lambda: sa.sc_comet(np.linspace(0, 6, 60), np.sin(np.linspace(0, 6, 60)))),
+        ("comet3", lambda: sa.sc_comet3(np.cos(np.linspace(0, 6, 60)), np.sin(np.linspace(0, 6, 60)), np.linspace(0, 2, 60))),
+    ]:
+        _check(name, fn)

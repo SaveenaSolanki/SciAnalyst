@@ -622,3 +622,13 @@ Seaborn: `slib_relplot`, `slib_pairplot`, `slib_boxplot`, `slib_heatmap`,
 `mlib_errorbar`, `mlib_multiline`. Plotly: `plib_scatter_trend`, `plib_bubble`,
 `plib_line`. Bokeh: `kblib_circle_glyph`, `kblib_overlaid_hist`. Altair:
 `alib_bar_encoding`, `alib_scatter_encoding`.
+
+## 🎯 Correlation, clustering, contour, surface & directional charts
+
+Correlation & clustering: `sc_corr_circle(loadings, var_labels)`, `sc_dendrogram(X, labels, method='ward')`.
+Contour & surface: `sc_contour`, `sc_contourf`, `sc_contour3`, `sc_surf`, `sc_surfl`,
+`sc_mesh`, `sc_meshc`, `sc_meshz`, `sc_fcontour(fun, xmin,xmax,ymin,ymax)`, `sc_pcolor`.
+Directional & vector: `sc_quiver3`, `sc_compass(u,v)`, `sc_feather(u,v)`, `sc_polarscatter`,
+`sc_polarhistogram`, `sc_fpolarplot(fun)`.
+Distribution & discrete: `sc_histogram2`, `sc_binscatter`, `sc_swarmchart`, `sc_stem3`.
+Shapes & animation: `sc_fill(x,y)`, `sc_comet` (FuncAnimation/GIF), `sc_comet3`.
