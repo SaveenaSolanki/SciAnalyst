@@ -186,7 +186,7 @@ body { background: var(--bg); color: var(--text); }
 a { color: var(--accent); }
 button { font-family: var(--font); }
 
-/* ---- gallery (Highcharts-style) ---- */
+/* ---- gallery (SciAnalyst chart) ---- */
 .gallery-layout { display: flex; gap: 24px; max-width: 1400px; margin: 0 auto; padding: 32px 24px; align-items: flex-start; }
 .g-sidebar {
   width: 220px; flex-shrink: 0; background: var(--card); border: 1px solid var(--border);

@@ -51,48 +51,48 @@ See all plots in the [full gallery](https://scianalyst.readthedocs.io).
 ### Distribution
 | Plot | Preview | Code |
 |------|---------|------|
-| **Raincloud** | ![raincloud](docs/source/_static/gallery/plot_raincloud.svg) | `sa.raincloud(data, x, y)` |
-| **Half Violin** | ![half_violin](docs/source/_static/gallery/plot_half_violin.svg) | `sa.half_violin(data, x, y)` |
-| **Ridgeline** | ![ridgeline](docs/source/_static/gallery/plot_ridgeline.svg) | `sa.ridgeline(data, x, y)` |
-| **ECDF** | ![ecdf](docs/source/_static/gallery/plot_ecdf.svg) | `sa.ecdf(data, x, hue)` |
-| **Boxen (letter-value)** | ![boxen](docs/source/_static/gallery/plot_boxen.svg) | `sa.boxen(data, x, y)` |
-| **Mirrored Density** | ![mirrored](docs/source/_static/gallery/plot_mirrored_density.svg) | `sa.mirrored_density(d1, d2)` |
-| **Histogram** | ![histogram](docs/source/_static/gallery/plot_histogram.svg) | `sa.distribution_histogram(data, x)` |
+| **Raincloud** | ![raincloud](docs/gallery/plot_raincloud.svg) | `sa.raincloud(data, x, y)` |
+| **Half Violin** | ![half_violin](docs/gallery/plot_half_violin.svg) | `sa.half_violin(data, x, y)` |
+| **Ridgeline** | ![ridgeline](docs/gallery/plot_ridgeline.svg) | `sa.ridgeline(data, x, y)` |
+| **ECDF** | ![ecdf](docs/gallery/plot_ecdf.svg) | `sa.ecdf(data, x, hue)` |
+| **Boxen (letter-value)** | ![boxen](docs/gallery/plot_boxen.svg) | `sa.boxen(data, x, y)` |
+| **Mirrored Density** | ![mirrored](docs/gallery/plot_mirrored_density.svg) | `sa.mirrored_density(d1, d2)` |
+| **Histogram** | ![histogram](docs/gallery/plot_histogram.svg) | `sa.distribution_histogram(data, x)` |
 
 ### Comparison
 | Plot | Preview | Code |
 |------|---------|------|
-| **Box + Violin + Beeswarm** | ![box_violin](docs/source/_static/gallery/plot_box_violin_beeswarm.svg) | `sa.box_violin_beeswarm(data, x, y)` |
-| **Paired Dot** | ![paired_dot](docs/source/_static/gallery/plot_paired_dot.svg) | `sa.paired_dot(data, x, y, subject)` |
-| **Dumbbell** | ![dumbbell](docs/source/_static/gallery/plot_dumbbell.svg) | `sa.dumbbell(data, pairs_col, value_col)` |
-| **Slopegraph** | ![slopegraph](docs/source/_static/gallery/plot_slopegraph.svg) | `sa.slopegraph(data, x, y, subject)` |
-| **Bump Chart** | ![bump](docs/source/_static/gallery/plot_bump_chart.svg) | `sa.bump_chart(data, time_col, rank_col, id_col)` |
+| **Box + Violin + Beeswarm** | ![box_violin](docs/gallery/plot_box_violin_beeswarm.svg) | `sa.box_violin_beeswarm(data, x, y)` |
+| **Paired Dot** | ![paired_dot](docs/gallery/plot_paired_dot.svg) | `sa.paired_dot(data, x, y, subject)` |
+| **Dumbbell** | ![dumbbell](docs/gallery/plot_dumbbell.svg) | `sa.dumbbell(data, pairs_col, value_col)` |
+| **Slopegraph** | ![slopegraph](docs/gallery/plot_slopegraph.svg) | `sa.slopegraph(data, x, y, subject)` |
+| **Bump Chart** | ![bump](docs/gallery/plot_bump_chart.svg) | `sa.bump_chart(data, time_col, rank_col, id_col)` |
 
 ### Correlation
 | Plot | Preview | Code |
 |------|---------|------|
-| **Scatter + Regression** | ![scatter](docs/source/_static/gallery/plot_scatter.svg) | `sa.scatter_regression(data, x, y)` |
-| **Correlation Heatmap** | ![corr_heat](docs/source/_static/gallery/plot_correlation_heatmap.svg) | `sa.correlation_heatmap(data)` |
-| **Split-Triangle Heatmap** | ![split_heat](docs/source/_static/gallery/plot_split_heatmap.svg) | `sa.split_heatmap(data, upper, lower)` |
-| **Bubble Heatmap** | ![bubble](docs/source/_static/gallery/plot_bubble_heatmap.svg) | `sa.bubble_heatmap(data, effect_col, p_col)` |
-| **Pair Matrix** | ![pair](docs/source/_static/gallery/plot_pair_matrix.svg) | `sa.pair_matrix(data)` |
+| **Scatter + Regression** | ![scatter](docs/gallery/plot_scatter.svg) | `sa.scatter_regression(data, x, y)` |
+| **Correlation Heatmap** | ![corr_heat](docs/gallery/plot_correlation_heatmap.svg) | `sa.correlation_heatmap(data)` |
+| **Split-Triangle Heatmap** | ![split_heat](docs/gallery/plot_split_heatmap.svg) | `sa.split_heatmap(data, upper, lower)` |
+| **Bubble Heatmap** | ![bubble](docs/gallery/plot_bubble_heatmap.svg) | `sa.bubble_heatmap(data, effect_col, p_col)` |
+| **Pair Matrix** | ![pair](docs/gallery/plot_pair_matrix.svg) | `sa.pair_matrix(data)` |
 
 ### Benchmarking
 | Plot | Preview | Code |
 |------|---------|------|
-| **Critical Difference** | ![cd](docs/source/_static/gallery/plot_critical_difference.svg) | `sa.critical_difference(ranks, labels)` |
-| **Win–Tie–Loss** | ![wtl](docs/source/_static/gallery/plot_win_tie_loss.svg) | `sa.win_tie_loss(matrix, row_labels, col_labels)` |
-| **Performance Landscape** | ![perf](docs/source/_static/gallery/plot_performance_landscape.svg) | `sa.performance_landscape(x, y, z)` |
+| **Critical Difference** | ![cd](docs/gallery/plot_critical_difference.svg) | `sa.critical_difference(ranks, labels)` |
+| **Win–Tie–Loss** | ![wtl](docs/gallery/plot_win_tie_loss.svg) | `sa.win_tie_loss(matrix, row_labels, col_labels)` |
+| **Performance Landscape** | ![perf](docs/gallery/plot_performance_landscape.svg) | `sa.performance_landscape(x, y, z)` |
 
 ### Advanced
 | Plot | Preview | Code |
 |------|---------|------|
-| **State Compass** | ![compass](docs/source/_static/gallery/plot_state_compass.svg) | `sa.state_compass(disease, healthy, ...)` |
-| **Embedding Scatter** | ![embed](docs/source/_static/gallery/plot_embedding.svg) | `sa.embedding_scatter(X, y, marginal)` |
-| **Circular Heatmap** | ![circ](docs/source/_static/gallery/plot_circular_heatmap.svg) | `sa.circular_heatmap(values)` |
-| **UpSet** | ![upset](docs/source/_static/gallery/plot_upset.svg) | `sa.upset_plot(sets)` |
-| **Sankey Flow** | ![sankey](docs/source/_static/gallery/plot_sankey.svg) | `sa.sankey_flow(stages, widths)` |
-| **Molecular Attribution** | ![mol](docs/source/_static/gallery/plot_molecular_attribution.svg) | `sa.molecular_attribution(atoms, bonds, imp)` |
+| **State Compass** | ![compass](docs/gallery/plot_state_compass.svg) | `sa.state_compass(disease, healthy, ...)` |
+| **Embedding Scatter** | ![embed](docs/gallery/plot_embedding.svg) | `sa.embedding_scatter(X, y, marginal)` |
+| **Circular Heatmap** | ![circ](docs/gallery/plot_circular_heatmap.svg) | `sa.circular_heatmap(values)` |
+| **UpSet** | ![upset](docs/gallery/plot_upset.svg) | `sa.upset_plot(sets)` |
+| **Sankey Flow** | ![sankey](docs/gallery/plot_sankey.svg) | `sa.sankey_flow(stages, widths)` |
+| **Molecular Attribution** | ![mol](docs/gallery/plot_molecular_attribution.svg) | `sa.molecular_attribution(atoms, bonds, imp)` |
 
 ## 🧭 Viz Guide — Intelligent Chart Chooser
 
@@ -194,92 +194,92 @@ Try the [StatTest wizard + 15 worked examples](https://saveenasolanki.github.io/
 
 ## 🌐 SciAnalyst Chart Library (51 chart types)
 
-Every chart type from the [Highcharts demo gallery](https://www.highcharts.com/demo/highcharts) family list is available as a `sa.hc_*` matplotlib function — same chart, publication typography, CVD-safe colours, A4-optimised, SVG/PDF/TIFF export. Gallery previews are on the [docs site](https://saveenasolanki.github.io/SciAnalyst/).
+Every chart type from the [chart gallery](https://www.Chart.com/demo/Chart) family list is available as a `sa.sc_*` matplotlib function — same chart, publication typography, CVD-safe colours, A4-optimised, SVG/PDF/TIFF export. Gallery previews are on the [docs site](https://saveenasolanki.github.io/SciAnalyst/).
 
 ```python
 import scianalyst as sa
 
-sa.hc_sankey(["A", "A", "B"], ["X", "Y", "X"], [5, 3, 4])   # flows
-sa.hc_radar(["Speed", "Power"], {"S1": [3, 4], "S2": [4, 2]})  # spiderweb
+sa.sc_sankey(["A", "A", "B"], ["X", "Y", "X"], [5, 3, 4])   # flows
+sa.sc_radar(["Speed", "Power"], {"S1": [3, 4], "S2": [4, 2]})  # spiderweb
 sa.save("chart.svg")
 ```
 
 | Tag | Plot | Details |
 |-----|------|---------|
-| `sa.hc_line(...)` | Line | One or more series over x, markers + lines |
-| `sa.hc_spline(...)` | Spline | Smooth cubic curve through points |
-| `sa.hc_line_labels(...)` | Line + data labels | Value label above every point |
-| `sa.hc_line_log(...)` | Log line | Line chart on logarithmic y-axis |
-| `sa.hc_time_series(...)` | Time series | Date-formatted x-axis (month/year ticks) |
-| `sa.hc_area(...)` | Area | Line with filled region below |
-| `sa.hc_area_stacked(...)` | Stacked area | Cumulative series stacks |
-| `sa.hc_area_percentage(...)` | 100% stacked area | Series as share of total |
-| `sa.hc_area_negative(...)` | Area ± | Positive/negative split fill |
-| `sa.hc_area_range(...)` | Area range | Low/high band (CI-style) |
-| `sa.hc_streamgraph(...)` | Streamgraph | Centred river layout |
-| `sa.hc_column(...)` | Column | Vertical bars, multi-series |
-| `sa.hc_column_stacked(...)` | Stacked column | Cumulative bars |
-| `sa.hc_column_grouped(...)` | Grouped column | Two series per category |
-| `sa.hc_column_negative(...)` | Column ± | Diverging colours for +/− |
-| `sa.hc_column_range(...)` | Column range | Floating bars (min–max) |
-| `sa.hc_waterfall(...)` | Waterfall | Incremental contributions to a total |
-| `sa.hc_pareto(...)` | Pareto | Descending bars + cumulative % line |
-| `sa.hc_histogram(...)` | Histogram | Frequency/density histogram |
-| `sa.hc_bar(...)` | Horizontal bar | Bars along y |
-| `sa.hc_bar_stacked(...)` | Stacked bar | Cumulative horizontal bars |
-| `sa.hc_pie(...)` | Pie | Percent-annotated wedges |
-| `sa.hc_donut(...)` | Donut | Pie with hole + legend |
-| `sa.hc_semi_donut(...)` | Semi donut | Half-circle donut (gauge style) |
-| `sa.hc_pie_variable(...)` | Variable pie | Wedge radius ∝ value |
-| `sa.hc_scatter(...)` | Scatter | Points, grouped colours, labels |
-| `sa.hc_scatter_jitter(...)` | Jitter scatter | Categorical x with jitter |
-| `sa.hc_bubble(...)` | Bubble | Size encodes a third variable |
-| `sa.hc_packed_bubble(...)` | Packed bubble | Non-overlapping sized circles |
-| `sa.hc_boxplot(...)` | Box plot | One box per group |
-| `sa.hc_errorbar(...)` | Error bars | Estimate ± CI with caps |
-| `sa.hc_heatmap(...)` | Heatmap | Annotated matrix + colour bar |
-| `sa.hc_treemap(...)` | Treemap | Nested rectangles by value |
-| `sa.hc_sunburst(...)` | Sunburst | Hierarchical ring chart |
-| `sa.hc_sankey(...)` | Sankey | Flow ribbons between nodes |
-| `sa.hc_chord(...)` | Chord | Relationships around a circle |
-| `sa.hc_networkgraph(...)` | Network graph | Nodes on a circle with edges |
-| `sa.hc_arc_diagram(...)` | Arc diagram | Curved links on a line |
-| `sa.hc_funnel(...)` | Funnel | Stage widths proportional to value |
-| `sa.hc_pyramid(...)` | Pyramid | Mirrored population-style bars |
-| `sa.hc_radar(...)` | Radar | Spiderweb per series |
-| `sa.hc_polar(...)` | Polar column | Radial bars |
-| `sa.hc_gauge(...)` | Gauge | Dial with needle + thresholds |
-| `sa.hc_solid_gauge(...)` | Solid gauge | Semi-circle progress arc |
-| `sa.hc_bell_curve(...)` | Bell curve | Histogram + fitted normal |
-| `sa.hc_xrange(...)` | X-range | Floating ranges (Gantt-style) |
-| `sa.hc_timeline(...)` | Timeline | Dated events on a vertical axis |
-| `sa.hc_parallel_coordinates(...)` | Parallel coords | One line per observation |
-| `sa.hc_vector(...)` | Vector field | Arrows |
-| `sa.hc_wind_rose(...)` | Wind rose | Polar histogram of directions |
-| `sa.hc_bullet(...)` | Bullet | Target vs actual with quality ranges |
-| `sa.hc_combo_column_line(...)` | Combination | Columns + overlaid trend line |
-| `sa.hc_combo_multi_axes(...)` | Combination | Series on independent left/right y-axes |
-| `sa.hc_combo_column_pie(...)` | Combination | Column chart with embedded donut inset |
-| `sa.hc_combo_pareto(...)` | Combination | Pareto — bars + cumulative % line |
-| `sa.hc_dynamic_line(...)` | Dynamic | Animated live-updating line (FuncAnimation / GIF) |
-| `sa.hc_dynamic_gauge(...)` | Dynamic | Animated gauge needle (FuncAnimation / GIF) |
-| `sa.hc_3d_scatter(...)` | 3D | 3D scatter by group |
-| `sa.hc_3d_column(...)` | 3D | 3D column chart |
-| `sa.hc_3d_line(...)` | 3D | 3D line chart |
-| `sa.hc_3d_surface(...)` | 3D | 3D surface plot |
-| `sa.hc_dependency_wheel(...)` | Dependency wheel | Directed circular flow between nodes |
-| `sa.hc_lollipop(...)` | Lollipop | Stems with value circles |
-| `sa.hc_venn(...)` | Venn | 2-way or 3-way Venn from set sizes |
-| `sa.hc_neural_network(...)` | Neural network | Layered nodes + connections (model drawing) |
-| `sa.hc_column_pyramid(...)` | Column pyramid | Tapered pyramid columns |
-| `sa.hc_organization(...)` | Organization | Manager → employee tree with boxes |
-| `sa.hc_annotated_chart(...)` | Drawing | Chart with callout arrows/annotations |
-| `sa.hc_tilemap(...)` | Tilemap | Hexagon tiles coloured by value |
-| `sa.hc_variwide(...)` | Variwide | Columns with width ∝ second variable |
-| `sa.hc_windbarb(...)` | Windbarb | Meteorological wind barbs |
+| `sa.sc_line(...)` | Line | One or more series over x, markers + lines |
+| `sa.sc_spline(...)` | Spline | Smooth cubic curve through points |
+| `sa.sc_line_labels(...)` | Line + data labels | Value label above every point |
+| `sa.sc_line_log(...)` | Log line | Line chart on logarithmic y-axis |
+| `sa.sc_time_series(...)` | Time series | Date-formatted x-axis (month/year ticks) |
+| `sa.sc_area(...)` | Area | Line with filled region below |
+| `sa.sc_area_stacked(...)` | Stacked area | Cumulative series stacks |
+| `sa.sc_area_percentage(...)` | 100% stacked area | Series as share of total |
+| `sa.sc_area_negative(...)` | Area ± | Positive/negative split fill |
+| `sa.sc_area_range(...)` | Area range | Low/high band (CI-style) |
+| `sa.sc_streamgraph(...)` | Streamgraph | Centred river layout |
+| `sa.sc_column(...)` | Column | Vertical bars, multi-series |
+| `sa.sc_column_stacked(...)` | Stacked column | Cumulative bars |
+| `sa.sc_column_grouped(...)` | Grouped column | Two series per category |
+| `sa.sc_column_negative(...)` | Column ± | Diverging colours for +/− |
+| `sa.sc_column_range(...)` | Column range | Floating bars (min–max) |
+| `sa.sc_waterfall(...)` | Waterfall | Incremental contributions to a total |
+| `sa.sc_pareto(...)` | Pareto | Descending bars + cumulative % line |
+| `sa.sc_histogram(...)` | Histogram | Frequency/density histogram |
+| `sa.sc_bar(...)` | Horizontal bar | Bars along y |
+| `sa.sc_bar_stacked(...)` | Stacked bar | Cumulative horizontal bars |
+| `sa.sc_pie(...)` | Pie | Percent-annotated wedges |
+| `sa.sc_donut(...)` | Donut | Pie with hole + legend |
+| `sa.sc_semi_donut(...)` | Semi donut | Half-circle donut (gauge style) |
+| `sa.sc_pie_variable(...)` | Variable pie | Wedge radius ∝ value |
+| `sa.sc_scatter(...)` | Scatter | Points, grouped colours, labels |
+| `sa.sc_scatter_jitter(...)` | Jitter scatter | Categorical x with jitter |
+| `sa.sc_bubble(...)` | Bubble | Size encodes a third variable |
+| `sa.sc_packed_bubble(...)` | Packed bubble | Non-overlapping sized circles |
+| `sa.sc_boxplot(...)` | Box plot | One box per group |
+| `sa.sc_errorbar(...)` | Error bars | Estimate ± CI with caps |
+| `sa.sc_heatmap(...)` | Heatmap | Annotated matrix + colour bar |
+| `sa.sc_treemap(...)` | Treemap | Nested rectangles by value |
+| `sa.sc_sunburst(...)` | Sunburst | Hierarchical ring chart |
+| `sa.sc_sankey(...)` | Sankey | Flow ribbons between nodes |
+| `sa.sc_chord(...)` | Chord | Relationships around a circle |
+| `sa.sc_networkgraph(...)` | Network graph | Nodes on a circle with edges |
+| `sa.sc_arc_diagram(...)` | Arc diagram | Curved links on a line |
+| `sa.sc_funnel(...)` | Funnel | Stage widths proportional to value |
+| `sa.sc_pyramid(...)` | Pyramid | Mirrored population-style bars |
+| `sa.sc_radar(...)` | Radar | Spiderweb per series |
+| `sa.sc_polar(...)` | Polar column | Radial bars |
+| `sa.sc_gauge(...)` | Gauge | Dial with needle + thresholds |
+| `sa.sc_solid_gauge(...)` | Solid gauge | Semi-circle progress arc |
+| `sa.sc_bell_curve(...)` | Bell curve | Histogram + fitted normal |
+| `sa.sc_xrange(...)` | X-range | Floating ranges (Gantt-style) |
+| `sa.sc_timeline(...)` | Timeline | Dated events on a vertical axis |
+| `sa.sc_parallel_coordinates(...)` | Parallel coords | One line per observation |
+| `sa.sc_vector(...)` | Vector field | Arrows |
+| `sa.sc_wind_rose(...)` | Wind rose | Polar histogram of directions |
+| `sa.sc_bullet(...)` | Bullet | Target vs actual with quality ranges |
+| `sa.sc_combo_column_line(...)` | Combination | Columns + overlaid trend line |
+| `sa.sc_combo_multi_axes(...)` | Combination | Series on independent left/right y-axes |
+| `sa.sc_combo_column_pie(...)` | Combination | Column chart with embedded donut inset |
+| `sa.sc_combo_pareto(...)` | Combination | Pareto — bars + cumulative % line |
+| `sa.sc_dynamic_line(...)` | Dynamic | Animated live-updating line (FuncAnimation / GIF) |
+| `sa.sc_dynamic_gauge(...)` | Dynamic | Animated gauge needle (FuncAnimation / GIF) |
+| `sa.sc_3d_scatter(...)` | 3D | 3D scatter by group |
+| `sa.sc_3d_column(...)` | 3D | 3D column chart |
+| `sa.sc_3d_line(...)` | 3D | 3D line chart |
+| `sa.sc_3d_surface(...)` | 3D | 3D surface plot |
+| `sa.sc_dependency_wheel(...)` | Dependency wheel | Directed circular flow between nodes |
+| `sa.sc_lollipop(...)` | Lollipop | Stems with value circles |
+| `sa.sc_venn(...)` | Venn | 2-way or 3-way Venn from set sizes |
+| `sa.sc_neural_network(...)` | Neural network | Layered nodes + connections (model drawing) |
+| `sa.sc_column_pyramid(...)` | Column pyramid | Tapered pyramid columns |
+| `sa.sc_organization(...)` | Organization | Manager → employee tree with boxes |
+| `sa.sc_annotated_chart(...)` | Drawing | Chart with callout arrows/annotations |
+| `sa.sc_tilemap(...)` | Tilemap | Hexagon tiles coloured by value |
+| `sa.sc_variwide(...)` | Variwide | Columns with width ∝ second variable |
+| `sa.sc_windbarb(...)` | Windbarb | Meteorological wind barbs |
 
-> Note: chart *types* are generic and implemented from scratch in matplotlib; no Highcharts code or assets are copied (Highcharts is a proprietary product — license at highcharts.com).
-> Animated previews: `docs/gallery/hc_dynamic_line.gif` and `hc_dynamic_gauge.gif`.
+> Note: chart *types* are generic and implemented from scratch in matplotlib; no Chart code or assets are copied (Chart is a proprietary product — license at Chart.com).
+> Animated previews: `docs/gallery/sc_dynamic_line.gif` and `sc_dynamic_gauge.gif`.
 
 ## 📊 Statistics & Inference
 

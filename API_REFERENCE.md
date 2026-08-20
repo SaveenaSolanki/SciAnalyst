@@ -539,67 +539,67 @@ A dataclass returned by `recommend_plot()` containing:
 | `scianalyst info` | System overview | `scianalyst info` |
 | `scianalyst version` | Show version | `scianalyst version` |
 
-## 🌐 Highcharts-style Chart Library (`hc_*`)
+## 🌐 SciAnalyst chart Chart Library (`sc_*`)
 
-51 matplotlib equivalents of the Highcharts demo families. All functions
+51 matplotlib equivalents of the Chart demo families. All functions
 return the matplotlib Axes; use `sa.figure(...)` + `sa.save(...)` for
-publication output. Gallery: `docs/gallery/hc_*.svg`.
+publication output. Gallery: `docs/gallery/sc_*.svg`.
 
-**Line:** `hc_line(data, x, y, series=None)`, `hc_spline(...)`,
-`hc_line_labels(...)`, `hc_line_log(...)`, `hc_time_series(data, date_col, value_col, series=None)`
+**Line:** `sc_line(data, x, y, series=None)`, `sc_spline(...)`,
+`sc_line_labels(...)`, `sc_line_log(...)`, `sc_time_series(data, date_col, value_col, series=None)`
 
-**Area:** `hc_area(...)`, `hc_area_stacked(...)`, `hc_area_percentage(...)`,
-`hc_area_negative(...)`, `hc_area_range(x, low, high)`, `hc_streamgraph(...)`
+**Area:** `sc_area(...)`, `sc_area_stacked(...)`, `sc_area_percentage(...)`,
+`sc_area_negative(...)`, `sc_area_range(x, low, high)`, `sc_streamgraph(...)`
 
-**Column:** `hc_column(...)`, `hc_column_stacked(...)`, `hc_column_grouped(data, x, group, y)`,
-`hc_column_negative(...)`, `hc_column_range(low, high, labels=None)`,
-`hc_waterfall(stages, values, total_label="Total")`, `hc_pareto(data, x, y)`,
-`hc_histogram(data, x=None, bins="fd")`
+**Column:** `sc_column(...)`, `sc_column_stacked(...)`, `sc_column_grouped(data, x, group, y)`,
+`sc_column_negative(...)`, `sc_column_range(low, high, labels=None)`,
+`sc_waterfall(stages, values, total_label="Total")`, `sc_pareto(data, x, y)`,
+`sc_histogram(data, x=None, bins="fd")`
 
-**Bar:** `hc_bar(...)`, `hc_bar_stacked(...)`
+**Bar:** `sc_bar(...)`, `sc_bar_stacked(...)`
 
-**Pie:** `hc_pie(labels, values)`, `hc_donut(labels, values, inner_ratio=0.62)`,
-`hc_semi_donut(labels, values)`, `hc_pie_variable(labels, values)`
+**Pie:** `sc_pie(labels, values)`, `sc_donut(labels, values, inner_ratio=0.62)`,
+`sc_semi_donut(labels, values)`, `sc_pie_variable(labels, values)`
 
-**Scatter/Bubble:** `hc_scatter(x, y, groups=None, labels=None)`,
-`hc_scatter_jitter(x, y, groups=None)`, `hc_bubble(x, y, size, groups=None)`,
-`hc_packed_bubble(values, labels=None)`
+**Scatter/Bubble:** `sc_scatter(x, y, groups=None, labels=None)`,
+`sc_scatter_jitter(x, y, groups=None)`, `sc_bubble(x, y, size, groups=None)`,
+`sc_packed_bubble(values, labels=None)`
 
-**Box/Error:** `hc_boxplot(data, x, y)`, `hc_errorbar(x, mean, ci_low, ci_high)`
+**Box/Error:** `sc_boxplot(data, x, y)`, `sc_errorbar(x, mean, ci_low, ci_high)`
 
-**Heatmap/Tree:** `hc_heatmap(matrix, x_labels, y_labels)`, `hc_treemap(labels, values)`,
-`hc_sunburst(labels, values)`
+**Heatmap/Tree:** `sc_heatmap(matrix, x_labels, y_labels)`, `sc_treemap(labels, values)`,
+`sc_sunburst(labels, values)`
 
-**Network/Flow:** `hc_sankey(sources, targets, values)`, `hc_chord(sources, targets, values)`,
-`hc_networkgraph(edges)`, `hc_arc_diagram(sources, targets, values)`
+**Network/Flow:** `sc_sankey(sources, targets, values)`, `sc_chord(sources, targets, values)`,
+`sc_networkgraph(edges)`, `sc_arc_diagram(sources, targets, values)`
 
-**Funnel/Other:** `hc_funnel(stages, values)`, `hc_pyramid(stages, values)`,
-`hc_radar(categories, series)`, `hc_polar(categories, values)`,
-`hc_gauge(value, min_v, max_v)`, `hc_solid_gauge(value, min_v, max_v)`,
-`hc_bell_curve(data, x=None)`, `hc_xrange(start, end, labels=None)`,
-`hc_timeline(events, dates)`, `hc_parallel_coordinates(data, vars=None, group=None)`,
-`hc_vector(x, y, u, v)`, `hc_wind_rose(directions, speeds)`, `hc_bullet(actual, target, ranges)`
+**Funnel/Other:** `sc_funnel(stages, values)`, `sc_pyramid(stages, values)`,
+`sc_radar(categories, series)`, `sc_polar(categories, values)`,
+`sc_gauge(value, min_v, max_v)`, `sc_solid_gauge(value, min_v, max_v)`,
+`sc_bell_curve(data, x=None)`, `sc_xrange(start, end, labels=None)`,
+`sc_timeline(events, dates)`, `sc_parallel_coordinates(data, vars=None, group=None)`,
+`sc_vector(x, y, u, v)`, `sc_wind_rose(directions, speeds)`, `sc_bullet(actual, target, ranges)`
 
-Regenerate gallery previews: `python scripts/generate_hc_gallery.py` (51/51).
+Regenerate gallery previews: `python scripts/generate_charts_gallery.py` (51/51).
 
 ### Extended families (combinations, dynamic, 3D, networks, more)
 
-**Combinations:** `hc_combo_column_line(categories, column_values, line_values)`,
-`hc_combo_multi_axes(x, series_dict)`, `hc_combo_column_pie(categories, column_values, pie_labels, pie_values)`,
-`hc_combo_pareto(categories, values)`
+**Combinations:** `sc_combo_column_line(categories, column_values, line_values)`,
+`sc_combo_multi_axes(x, series_dict)`, `sc_combo_column_pie(categories, column_values, pie_labels, pie_values)`,
+`sc_combo_pareto(categories, values)`
 
 **Dynamic (return matplotlib.animation.FuncAnimation):**
-`hc_dynamic_line(frames, interval_ms=300)`, `hc_dynamic_gauge(frames, min_v, max_v)`
+`sc_dynamic_line(frames, interval_ms=300)`, `sc_dynamic_gauge(frames, min_v, max_v)`
 — save with `anim.save("live.gif", writer="pillow")`; previews in `docs/gallery/*.gif`.
 
-**3D (mpl_toolkits.mplot3d):** `hc_3d_scatter(x, y, z, groups=None)`,
-`hc_3d_column(categories, values)`, `hc_3d_line(x, y, z)`, `hc_3d_surface(X, Y, Z)`
+**3D (mpl_toolkits.mplot3d):** `sc_3d_scatter(x, y, z, groups=None)`,
+`sc_3d_column(categories, values)`, `sc_3d_line(x, y, z)`, `sc_3d_surface(X, Y, Z)`
 
-**Networks & more:** `hc_dependency_wheel(sources, targets, values)`,
-`hc_lollipop(x, y)`, `hc_venn(sets, labels=None)` (2-way `{A,B,AB}` or 3-way
-`{A,B,C,AB,AC,BC,ABC}`), `hc_neural_network(layers, connections=None)`,
-`hc_column_pyramid(categories, values)`, `hc_organization(pairs)`,
-`hc_annotated_chart(data, x, y, annotations)`, `hc_tilemap(matrix, labels, shape="hex")`,
-`hc_variwide(categories, values, widths)`, `hc_windbarb(x, y, direction, speed)`
+**Networks & more:** `sc_dependency_wheel(sources, targets, values)`,
+`sc_lollipop(x, y)`, `sc_venn(sets, labels=None)` (2-way `{A,B,AB}` or 3-way
+`{A,B,C,AB,AC,BC,ABC}`), `sc_neural_network(layers, connections=None)`,
+`sc_column_pyramid(categories, values)`, `sc_organization(pairs)`,
+`sc_annotated_chart(data, x, y, annotations)`, `sc_tilemap(matrix, labels, shape="hex")`,
+`sc_variwide(categories, values, widths)`, `sc_windbarb(x, y, direction, speed)`
 
-Regenerate gallery previews: `python scripts/generate_hc_gallery.py` (72/72).
+Regenerate gallery previews: `python scripts/generate_charts_gallery.py` (72/72).

@@ -6,7 +6,7 @@ Visit: https://saveenasolanki.github.io/SciAnalyst/
 ## Pages
 
 - [`index.html`](index.html) — landing page with the plot gallery
-- [`gallery.html`](gallery.html) — **Demo Gallery & CSV Analyst** (Highcharts-style):
+- [`gallery.html`](gallery.html) — **Demo Gallery & CSV Analyst** (SciAnalyst chart):
   - 96 chart demos organised in 14 categories with proper names, descriptions,
     code samples and statistical pairings
   - Drag-and-drop **CSV analyst**: detects column types, computes statistics,
