@@ -8,7 +8,7 @@
 [![PyPI](https://img.shields.io/badge/pypi-v0.2.0-blue?logo=pypi&logoColor=white&style=flat-square)]()
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue?logo=python&logoColor=white&style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-112/112-green?logo=pytest&style=flat-square)]()
+[![Tests](https://img.shields.io/badge/tests-115/115-green?logo=pytest&style=flat-square)]()
 
 **Create visually stunning, statistically rigorous figures with minimal code.**
 Built on matplotlib · seaborn compatible · Adobe Illustrator ready
@@ -281,6 +281,31 @@ sa.save("chart.svg")
 > Note: chart *types* are generic and implemented from scratch in matplotlib; no Chart code or assets are copied (Chart is a proprietary product — license at Chart.com).
 > Animated previews: `docs/gallery/sc_dynamic_line.gif` and `sc_dynamic_gauge.gif`.
 
+
+## 🧪 Bundled classic datasets
+
+Load well-known datasets (offline-safe) for demos and the plotting-library examples:
+
+```python
+import scianalyst as sa
+sa.list_datasets()            # iris, tips, mpg, penguins, diamonds, planets, geyser, anscombe, ...
+df = sa.load_dataset("iris")  # or "tips", "mpg", "penguins", ...
+```
+
+## 📐 MATLAB-class & plotting-library chart set
+
+Beyond the 70 `sc_*` chart types, SciAnalyst adds MATLAB-level line/anchor charts
+(`sc_loglog`, `sc_semilogx`, `sc_semilogy`, `sc_fplot`, `sc_fplot3`, `sc_stairs`,
+`sc_stackplot`, `sc_spy`, `sc_ribbon`, `sc_plotyy`, `sc_stem`) and the signature chart
+of every major Python plotting library — Seaborn (`slib_*`), Matplotlib (`mlib_*`),
+Plotly (`plib_*`), Bokeh (`kblib_*`), Altair (`alib_*`) — each rendered in publication
+style on the classic datasets, with the exact native-library call for that chart:
+
+```python
+sa.slib_pairplot(iris, vars=[...], hue="species")   # sns.pairplot ...
+sa.plib_scatter_trend(mpg["horsepower"], mpg["mpg"]) # plotly express ols trend
+sa.alib_bar_encoding(tips, "day", "total_bill")      # alt.Chart(df).mark_bar()...
+```
 ## 📊 Statistics & Inference
 
 SciAnalyst ships a full statistics layer built from three reference resources:

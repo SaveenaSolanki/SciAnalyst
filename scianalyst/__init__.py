@@ -48,6 +48,14 @@ from .plotting import (
     sc_dependency_wheel, sc_lollipop, sc_venn, sc_neural_network,
     sc_column_pyramid, sc_organization, sc_annotated_chart,
     sc_tilemap, sc_variwide, sc_windbarb,
+    # MATLAB-class line & anchor charts (11)
+    sc_loglog, sc_semilogx, sc_semilogy, sc_fplot, sc_fplot3,
+    sc_stairs, sc_stackplot, sc_spy, sc_ribbon, sc_plotyy, sc_stem,
+    # Plotting-library signature charts (17)
+    slib_relplot, slib_pairplot, slib_boxplot, slib_heatmap, slib_countplot,
+    slib_kdeplot, mlib_scatter, mlib_histogram, mlib_errorbar, mlib_multiline,
+    plib_scatter_trend, plib_bubble, plib_line, kblib_circle_glyph,
+    kblib_overlaid_hist, alib_bar_encoding, alib_scatter_encoding,
 )
 
 from . import scistats  # noqa: E402  (decision trees + real-statistics examples)
@@ -66,3 +74,25 @@ from .scistats import (  # noqa: E402
     benjamini_yekutieli, holm_bonferroni, hochberg, multiple_testing_summary,
     gamma_fn,
 )
+
+
+def load_dataset(name: str = "penguins") -> "pd.DataFrame":
+    """Load a bundled classic dataset.
+
+    Supported: penguins, iris, tips, mpg, diamonds, planets, geyser, anscombe,
+    exercise, flights, fmri. Datasets are stored as CSV in ``scianalyst/data``
+    (offline-safe) and power the demo gallery and plotting-library examples.
+    """
+    import os
+    import pandas as pd
+    p = os.path.join(os.path.dirname(__file__), "data", f"{name.lower()}.csv")
+    if os.path.exists(p):
+        return pd.read_csv(p)
+    raise ValueError(f"unknown dataset: {name!r}. Use list_datasets() to see options.")
+
+
+def list_datasets() -> list[str]:
+    """Return the names of all bundled datasets."""
+    import os
+    d = os.path.join(os.path.dirname(__file__), "data")
+    return sorted(f[:-4] for f in os.listdir(d) if f.endswith(".csv"))

@@ -603,3 +603,22 @@ Regenerate gallery previews: `python scripts/generate_charts_gallery.py` (51/51)
 `sc_variwide(categories, values, widths)`, `sc_windbarb(x, y, direction, speed)`
 
 Regenerate gallery previews: `python scripts/generate_charts_gallery.py` (72/72).
+
+## 🧪 Classic datasets
+
+`sa.list_datasets()` and `sa.load_dataset(name)` — bundled CSV datasets (offline-safe):
+iris, tips, mpg, penguins, diamonds, planets, geyser, anscombe, exercise, flights, fmri.
+
+## 📐 MATLAB-class charts (`sc_`)
+
+`sc_loglog`, `sc_semilogx`, `sc_semilogy`, `sc_fplot(fun, xmin, xmax)`,
+`sc_fplot3(fun, tmin, tmax)`, `sc_stairs`, `sc_stackplot`, `sc_spy(matrix)`,
+`sc_ribbon(x, y1, y2)`, `sc_plotyy(x, y1, y2)`, `sc_stem(x, y)`.
+
+## 📦 Plotting-library signature charts
+
+Seaborn: `slib_relplot`, `slib_pairplot`, `slib_boxplot`, `slib_heatmap`,
+`slib_countplot`, `slib_kdeplot`. Matplotlib: `mlib_scatter`, `mlib_histogram`,
+`mlib_errorbar`, `mlib_multiline`. Plotly: `plib_scatter_trend`, `plib_bubble`,
+`plib_line`. Bokeh: `kblib_circle_glyph`, `kblib_overlaid_hist`. Altair:
+`alib_bar_encoding`, `alib_scatter_encoding`.

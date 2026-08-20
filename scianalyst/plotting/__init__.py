@@ -28,3 +28,11 @@ from .charts import __all__ as SCALL  # noqa: F401
 from .charts_extra import *  # noqa: F401,F403
 from .charts_extra import __all__ as SCALL_EXTRA  # noqa: F401
 SCALL = SCALL + SCALL_EXTRA
+
+# MATLAB-class line & anchor charts (11)
+from .matlab import *  # noqa: F401,F403
+from .matlab import __all__ as ML_ALL  # noqa: F401
+
+# Plotting-library signature charts (17: seaborn/matplotlib/plotly/bokeh/altair)
+from .libraries import *  # noqa: F401,F403
+from .libraries import __all__ as LIB_ALL  # noqa: F401

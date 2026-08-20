@@ -185,3 +185,51 @@ def test_extended_network_and_more():
     _check("tilemap", lambda: sa.sc_tilemap(rng.normal(0, 1, (4, 6)), shape="hex"))
     _check("variwide", lambda: sa.sc_variwide(list("ABCD"), [10, 20, 15, 25], [1, 2, 3, 4]))
     _check("windbarb", lambda: sa.sc_windbarb(np.arange(5), np.zeros(5), [0, 45, 90, 180, 270], [5, 10, 15, 20, 25]))
+
+
+# ===========================================================================
+# MATLAB-class charts + plotting-library signature charts + datasets
+# ===========================================================================
+
+def test_matlab_charts():
+    X = pd.DataFrame({"x": np.logspace(0, 3, 30), "y": np.logspace(0, 3, 30)})
+    _check("loglog", lambda: sa.sc_loglog(X, x="x", y="y"))
+    _check("semilogx", lambda: sa.sc_semilogx(pd.DataFrame({"x": np.logspace(0, 3, 30), "y": np.linspace(0, 10, 30)}), x="x", y="y"))
+    _check("semilogy", lambda: sa.sc_semilogy(pd.DataFrame({"x": np.arange(30), "y": np.exp(-0.1 * np.arange(30))}), x="x", y="y"))
+    _check("fplot", lambda: sa.sc_fplot(np.sin, 0, 2 * np.pi))
+    _check("fplot3", lambda: sa.sc_fplot3(lambda t: [np.cos(t), np.sin(t), t / 4], 0, 4 * np.pi))
+    _check("stairs", lambda: sa.sc_stairs(rng.normal(0, 1, 15)))
+    _check("stackplot", lambda: sa.sc_stackplot(LONG, x="x", y="value", series="series"))
+    _check("spy", lambda: sa.sc_spy(np.eye(20)))
+    _check("ribbon", lambda: sa.sc_ribbon(np.arange(20), rng.normal(0, 1, 20)))
+    _check("plotyy", lambda: sa.sc_plotyy(np.arange(20), rng.normal(0, 1, 20), rng.normal(50, 10, 20)))
+    _check("stem", lambda: sa.sc_stem(np.arange(10), rng.normal(0, 1, 10)))
+
+
+def test_library_charts():
+    iris = sa.load_dataset("iris"); tips = sa.load_dataset("tips"); mpg = sa.load_dataset("mpg")
+    _check("slib_relplot", lambda: sa.slib_relplot(iris, "sepal_length", "sepal_width", hue="species", kind="lm"))
+    _check("slib_pairplot", lambda: sa.slib_pairplot(iris, vars=["sepal_length", "sepal_width", "petal_length"], hue="species"))
+    _check("slib_boxplot", lambda: sa.slib_boxplot(iris, x="species", y="sepal_length"))
+    _check("slib_heatmap", lambda: sa.slib_heatmap(iris[["sepal_length", "sepal_width", "petal_length", "petal_width"]].corr()))
+    _check("slib_countplot", lambda: sa.slib_countplot(tips, x="day"))
+    _check("slib_kdeplot", lambda: sa.slib_kdeplot(iris, x="sepal_length", hue="species"))
+    _check("mlib_scatter", lambda: sa.mlib_scatter(rng.normal(0, 1, 60), rng.normal(0, 1, 60)))
+    _check("mlib_histogram", lambda: sa.mlib_histogram(rng.normal(0, 1, 500)))
+    _check("mlib_errorbar", lambda: sa.mlib_errorbar(np.arange(5), [1, 2, 3, 4, 5], 0.2))
+    _check("mlib_multiline", lambda: sa.mlib_multiline(np.arange(10), {"A": rng.normal(0, 1, 10), "B": rng.normal(1, 1, 10)}))
+    _check("plib_scatter_trend", lambda: sa.plib_scatter_trend(mpg["mpg"], mpg["horsepower"]))
+    _check("plib_bubble", lambda: sa.plib_bubble(mpg["horsepower"], mpg["mpg"], mpg["weight"], color_by=mpg["origin"]))
+    _check("plib_line", lambda: sa.plib_line(mpg.index, {"mpg": mpg["mpg"]}))
+    _check("kblib_circle_glyph", lambda: sa.kblib_circle_glyph(iris["sepal_length"], iris["sepal_width"], color_by=iris["species"]))
+    _check("kblib_overlaid_hist", lambda: sa.kblib_overlaid_hist(iris["petal_length"]))
+    _check("alib_bar_encoding", lambda: sa.alib_bar_encoding(tips, "day", "total_bill"))
+    _check("alib_scatter_encoding", lambda: sa.alib_scatter_encoding(iris, "sepal_length", "sepal_width", color="species"))
+
+
+def test_classic_datasets():
+    names = sa.list_datasets()
+    assert "iris" in names and "tips" in names and "mpg" in names and "penguins" in names
+    iris = sa.load_dataset("iris")
+    assert iris.shape == (150, 5)
+    assert list(sa.load_dataset("tips").columns) == ["total_bill", "tip", "sex", "smoker", "day", "time", "size"]
